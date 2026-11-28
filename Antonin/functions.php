@@ -1,4 +1,5 @@
 <?php
+
   function theme(){
             if (isset($_POST['Zelda'])){
                 $_SESSION['theme'] = 'zelda';
@@ -27,6 +28,22 @@
         header('Location: Connexion.php');
     }
     };
+    function game($games){
+    if (isset($_POST['pendu'])) {
+        foreach ($games as $game) {
+            if ($game['id'] == $_SESSION['id']) {
+                header('Location: ' . $game['page_link']);
+                exit;
+            }
+        }
+    }
+}
+    function choix_de_jeu($games){
+        if(isset($_POST['bouton'])){
+            $_SESSION['id'] = $_SESSION['id'] % count($games) + 1;
+        }
+    };
+
     function register(){
         if(isset($_POST['register'])){
         header('Location: Register.php');
@@ -87,6 +104,17 @@
         if(isset($_POST['arrow'])){
 
         }
+    }
+    function game_list(PDO $dbh){
+                        $query = $dbh->prepare("SELECT name, description, page_link, id FROM list_of_game");
+                        $query->execute();
+                        return $query->fetchAll(PDO::FETCH_ASSOC);
+    }
+    
+    function save_game(){
+                $points = point($victory);
+                $_SESSION['points'] = ($_SESSION['points'] ?? 0) + $points;
+                
     }
     
 ?>

@@ -5,7 +5,18 @@
     connect();
     register();
     deconnect();
+
+    
+    $games = game_list($dbh);
     $user = hello_user($dbh);  
+
+        if (!isset($_SESSION['id']) || $_SESSION['id'] < 1 || $_SESSION['id'] > count($games)) {
+            $_SESSION['id'] = 1;
+        }
+    game($games);
+    choix_de_jeu($games);
+
+    
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -16,9 +27,12 @@
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <header>
+    <header> 
         <div class="game_choice">
-            <div>
+            <div class="Title">
+                <h1> Bienvenue sur le site de jeu vidéo Tyché !</h1>
+            </div>
+            <div class="bouton_connection">
                 <?php if(!isset($_SESSION['pseudo'])){?>
                 <form method="POST">
                     <button name="connect"  class="connect_btn">Se connecter</button>
@@ -31,7 +45,7 @@
                     <button name="deco"  class="connect_btn">Déconnexion</button>
                 </form>
                 <?php }?>
-            </div>
+            
             <?php 
                 
             if(isset($_SESSION['pseudo'])){
@@ -50,33 +64,47 @@
                         }
                         ?>                  
                     <form method="POST">
-                        <div>
                             <button name="scored" class="connect_btn">Voir les scores !</button>
-                        </div>
                     </form>
-                </div>       
-            </header>
-            <main>           
-                <h1 class="title"> Bienvenue sur le site de jeu vidéo Tyché !</h1>
+            </div>        
+
+        </div>       
+    </header>
+    <main>                  
                 <div>
-                    <?php echo "Bonjour " . htmlspecialchars($_SESSION['pseudo']) . "<br>";?>
-                    
+                    <?php echo "Bonjour " . htmlspecialchars($_SESSION['pseudo']) . "<br>";?>  
                     <h2 class="title">Catalogue de jeu !</h2>
                 </div>
+                
                 <div class="game">
-                    <div class="game_button">
-                        <a href="choix_theme.php"><img src="Pendu.jpg" alt="zizou" class="img">
-                        <div class="game_choice_text">
-                            <p>Game : Jeu du pendu</p>
-                            <p>Super jeu</p>
-                        </div>    
-                        </a>
-                        
-                    </div>
+                        <form method="POST">
+                            <button name="pendu" class="game_btn">
+                                    <div>
+                                        <img src="Pendu.jpg" alt="zizou" class="imgg">
+                                    </div>
+                                    <div class="choice">  
+                                        <span>
+                                            <?php
+                                                foreach($games as $game){
+                                                    if($game['id'] == $_SESSION['id']){
+                                                    echo htmlspecialchars($game['name']) . "<br>";          
+                                                    echo htmlspecialchars($game['description']);
+                                                    }
+                                                } 
+                                            ?>
+                                        </span>
+                                    </div> 
+                            </button>
+                            
+                        </form>
+                        <form method="POST">
+                            <button name="bouton">flèche</button>  
+                        </form>
                     
-                </div>     
-            </main>
-        <footer class="foter">
+                </div>  
+                  
+    </main>
+    <footer class="foter">
             <?php
                     if ($user && $user['admin'] == 1) {         
                 ?>
@@ -91,6 +119,7 @@
     
     
 </body>
+
 </html>
 <!--
 <div class="game_button">

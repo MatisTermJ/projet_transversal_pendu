@@ -1,13 +1,18 @@
-.title{
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: green;
-}
+
 .game_choice{
+    border: 2px solid rgb(109, 67, 188);
+    color: rgb(227, 137, 26);
+}
+.Title{
     display: flex;
-    justify-content: right;
-    align-items: right;
+    justify-content: start;
+    align-items: start;
+}
+.bouton_connection{
+    display: flex;
+    justify-content: end;
+    align-items: start;
+    flex-direction: row;
 }
 .img{
     display: flex;
@@ -22,11 +27,7 @@
    justify-content: center;
     width: 65px;
 }
-.game_button a{
-   display: flex;      
-   flex-direction: row;
-    background-color: rgb(65, 54, 225);        
-}
+
 .game_choice.text{
     display: flex;
     flex-direction: row;
@@ -40,8 +41,13 @@
 }
 .foter{
     display: flex;
-    justify-content: right;
-    align-items: right;
+    justify-content: end;
+    align-items: end;
+    border: 2px solid blue;
+}
+main{
+    border: 2px solid red;
+    flex: 1;
 }
 .scoreTable{
     display: flex;
@@ -73,20 +79,73 @@
 }
 
 body{
-    background-color: rgb(4, 17, 32);
+    margin: 0;
+    background: linear-gradient(45deg, rgb(86, 9, 68), rgb(117, 12, 12));
 }
+
+
+
 .connect_btn{
-    background: linear-gradient(45deg, red, orange, cyan);
+    background: linear-gradient(45deg, rgb(216, 134, 11), rgb(76, 4, 109), rgb(24, 172, 209));
     border: none;
     padding: 6px;
     border-radius: 50px;
     transition: all 0.5s;
+    
 }
 .connect_btn:hover{
     border-radius: 10px;
     border: 2px solid white;
-
+    animation: btn_anim 2s linear infinite;
 }
+@keyframes btn_anim{
+    0% {box-shadow: 0px 0px 20px 10px rgb(147, 93, 26);}
+    50% {box-shadow: 0px 0px 20px 20px rgb(235, 167, 84);}
+    100%{box-shadow: 0px 0px 20px 10px rgb(147, 93, 26);}
+}
+
+
 .imgg{
     border-radius: 50px;
 }
+
+
+
+
+.game_btn{
+    display: flex;
+    flex-direction: row;
+    background: linear-gradient(45deg, rgb(216, 134, 11), rgb(76, 4, 109), rgb(24, 172, 209));
+    border: none;
+    padding: 6px;
+    border-radius: 50px;
+    transition: all 0.5s;
+    margin: 50px;
+    padding: 30px;
+}
+.game_btn:hover{
+    border-radius: 10px;
+    border: 2px solid white;
+    box-shadow: 0px 0px 20px 10px rgb(236, 142, 27);
+}
+.game_btn:active{
+    background: linear-gradient(10deg, red, darkcyan, green);  
+}
+
+
+
+.game_text{
+    font-weight: 600;
+    color: white;
+}
+.btn_game{
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    justify-content: ;
+}
+.choice{
+    display: flex;
+    flex-direction: row;
+}
+

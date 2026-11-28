@@ -11,15 +11,15 @@
 
     //Bouton de choix de thèmes
         if(isset($_POST['Easy'])){
-            $_SESSION['difficulty'] = 'Easy';
+            $_SESSION['difficulty'] = 'easy';
         }elseif(isset($_POST['Medium'])){
-            $_SESSION['difficulty'] = 'Medium';
+            $_SESSION['difficulty'] = 'medium';
         }elseif(isset($_POST['Hard'])){
-            $_SESSION['difficulty'] = 'Hard';
+            $_SESSION['difficulty'] = 'hard';
         }
         if(isset($_POST['retour'])){
             unset($_SESSION['difficulty'], $_SESSION['word']);
-            header('Location: choix_theme.php');
+            header('Location: choix_theme_pendu.php');
         }
         if(isset($_POST['new_word'])){
             unset($_SESSION['difficulty'], $_SESSION['word']);
@@ -128,6 +128,8 @@
                                 echo "Bravo, tu as trouvé le mot !<br>";
                                 $_SESSION['tries'][$guess] = "green";
                                 // Rajouter point ici
+                                save_game($dbh, true);
+                                
                             } else {
                                 echo "Ce n'est pas le bon mot.<br>";
                                 if (!isset($_SESSION['tries'][$guess])){
@@ -177,8 +179,9 @@
                         foreach($_SESSION['alphabet'] as $letter => $couleur){
                             echo '<span class="letter_' . ($couleur ?? 'black') . '">' . htmlspecialchars($letter, ENT_QUOTES, 'UTF-8') . ' </span>';
                         }
-                        echo '<h4> Essais restant : ' . $_SESSION['tries_remaining'] . '/7</h4>';
-                        echo '<h4> Essais : </h4>';
+                        
+                        echo '<h4 class="game_text"> Essais restant : ' . $_SESSION['tries_remaining'] . '/7</h4>';
+                        echo '<h4 class="game_text"> Essais : </h4>';
                         foreach($_SESSION['tries'] as $letter => $couleur){
                             echo '<span class="letter_' . ($couleur ?? 'black') . '">' . htmlspecialchars($letter, ENT_QUOTES, 'UTF-8') . ' </span>';
                         }
@@ -189,10 +192,12 @@
                             $user = $query->fetch();
 
                         if(isset($_POST['show_word'])){
-                            echo $_SESSION['word'];
+                            echo '<h3 class="game_text">' . $_SESSION['word'];
                         }
                         ?>
                         
+
+                        <span class="btn_game">
                             <form method="POST">
                                 <?php if ($_SESSION['tries_remaining'] > 0): ?>
                                     <input type="text" placeholder="pamplemousse" name="word_test">
@@ -205,9 +210,7 @@
                                     <button name="new_word" class="connect_btn">Nouveau mot</button>
                                 </form>
                             </form>
-                            <div>
-                                
-                            </div>
+                            
 
                             <?php
                                 if ($user && $user['admin'] == 1) {
@@ -216,6 +219,7 @@
                                     <button name="show_word" class="connect_btn">Montrer le mot</button>
                                 </form>
                             <?php }?>
+                        </span>
                     </main>
                     <footer>
 
