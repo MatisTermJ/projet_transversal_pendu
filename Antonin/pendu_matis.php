@@ -64,132 +64,105 @@
                         
                         // On récupère la liste des mots pour faire un tirage aléatoire
 
-                        $query = $dbh->prepare("SELECT word FROM words WHERE difficulty = ? AND theme = ?");
-                        $query->execute([$_SESSION['difficulty'], $_SESSION['theme']]);
-                        $list_words = $query->fetchAll(PDO::FETCH_COLUMN);
-                        
-                        
+                        if(!isset($_SESSION['userId'])){    
+            $users = interrogation_bdd($dbh, 'id', 'users', 'pseudo', $_SESSION['pseudo']);
+            if ($users !== false) {
+                $_SESSION['userId'] = $users['id'];
+            }}
 
-                        if(!isset($_SESSION['word']) ||  isset($_POST["new_word"])){
-                            if (count($list_words) > 0) {
-                                $_SESSION['word'] = $list_words[random_int(0, count($list_words) - 1)];
-                                $word_decomposition = mb_str_split(mb_strtolower($_SESSION['word'], 'UTF-8'));
-                                $_SESSION['letters_found'] = [];
-                                $_SESSION['alphabet'] = array_fill_keys(range('a', 'z'), null);
-                                $_SESSION['tries'] = [];
-                                $_SESSION['tries_remaining'] = 7;
+        init($dbh);
+        
+        if(!isset($_SESSION['word']) || isset($_POST['new_word'])){
+            new_game($_SESSION['list_words'], $_SESSION['reveal_letter']);
+        }
+        if(!isset($_SESSION['wordId']) or !isset($_SESSION['wordPoint'])){
+            $word_param = interrogation_bdd($dbh, 'id, word_point', 'words', 'word', $_SESSION['word']);
+            if ($word_param !== false){
+                $_SESSION['wordId'] = $word_param['id'];
+                $_SESSION['wordPoint'] = $word_param['word_point'];
+            }
+        }
 
-                                // On révèle ou non des lettres
-                                
-                                if ($reveal_letter !== null){
-                                    $wd = $word_decomposition;
-                                    for ($i = 0; $i < $reveal_letter; $i++){
-                                        $l = $wd[array_rand($wd)];
-                                        $wd = array_values(array_filter($wd, fn($element) => $element !== $l)); //On enlève les occurences de la lettre du tableau
-                                        $_SESSION['letters_found'][] = $l;
-                                        $_SESSION['alphabet'][$l] = "green";
-                                    }
-                                }
-                            }
-                        }
-                        
-                        $word_decomposition = mb_str_split(mb_strtolower($_SESSION['word'], 'UTF-8'));
-                        $_SESSION['word_found'] = array_fill(0, count($word_decomposition), '_');
+        $word_decomposition = mb_str_split(mb_strtolower($_SESSION['word'], 'UTF-8'));
+        $_SESSION['word_found'] = array_fill(0, count($word_decomposition), '_');
 
-                        if (!isset($_SESSION['letters_found'])) {
-                            $_SESSION['letters_found'] = [];
-                        }
+        if (!isset($_SESSION['letters_found'])) {
+            $_SESSION['letters_found'] = [];
+        }
 
-                        if (isset($_POST['letter_test'])) {
-                            $letter = mb_strtolower(trim($_POST['letter_test']), 'UTF-8');
+        if (isset($_POST['letter_test'])) {
+            $letter = mb_strtolower(trim($_POST['letter_test']), 'UTF-8');
 
-                            if (mb_strlen($letter, 'UTF-8') === 1) {
-                                if(in_array($letter, $word_decomposition, true)){
-                                    if(!in_array($letter, $_SESSION['letters_found'], true)) {
-                                        $_SESSION['letters_found'][] = $letter;
-                                        $_SESSION['alphabet'][$letter] = "green";
-                                        $_SESSION['tries'][$letter] = "green";
-                                    }
-                                }else{
-                                    if (!isset($_SESSION['tries'][$letter])) {
-                                        $_SESSION['tries'][$letter] = 'red';
-                                        $_SESSION['tries_remaining'] -= 1;
-                                    }
-                                    $_SESSION['alphabet'][$letter] = 'red';
-                                }  
-                            }
-                        }
-                        if (isset($_POST['word_test']) && trim($_POST['word_test']) !== ''){
-                            $guess = mb_strtolower(trim($_POST['word_test']), 'UTF-8');
-                            $secret_word = mb_strtolower(trim($_SESSION['word']), 'UTF-8');
+            if (mb_strlen($letter, 'UTF-8') === 1) {
+                if(in_array($letter, $word_decomposition, true)){
+                    if(!in_array($letter, $_SESSION['letters_found'], true)) {
+                        $_SESSION['letters_found'][] = $letter;
+                        $_SESSION['alphabet'][$letter] = "green";
+                        $_SESSION['tries'][$letter] = "green";
+                    }
+                }else{
+                    if (!isset($_SESSION['tries'][$letter])) {
+                        $_SESSION['tries'][$letter] = 'red';
+                        $_SESSION['tries_remaining'] -= 1;
+                    }
+                    $_SESSION['alphabet'][$letter] = 'red';
+                }  
+            }
+        }
+        if (isset($_POST['word_test']) && trim($_POST['word_test']) !== ''){
+            $guess = mb_strtolower(trim($_POST['word_test']), 'UTF-8');
+            $secret_word = mb_strtolower(trim($_SESSION['word']), 'UTF-8');
 
-                            if ($guess === $secret_word){
-                                $_SESSION['letters_found'] = array_values(array_unique($word_decomposition));
-                                echo "Bravo, tu as trouvé le mot !<br>";
-                                $_SESSION['tries'][$guess] = "green";
-                                // Rajouter point ici
-                                save_game($dbh, true);
-                                
-                            } else {
-                                echo "Ce n'est pas le bon mot.<br>";
-                                if (!isset($_SESSION['tries'][$guess])){
-                                    $_SESSION['tries'][$guess] = "red";
-                                    if ($_SESSION['tries_remaining'] - 2 <= 0){
-                                        $_SESSION['tries_remaining'] = 0;
-                                    }else{
-                                        $_SESSION['tries_remaining'] -= 2;
-                                    }
-                                }
-                            }
-                        }
-                    
+            if ($guess === $secret_word){
+                $_SESSION['letters_found'] = array_values(array_unique($word_decomposition));
+                echo "Bravo, tu as trouvé le mot !<br>";
+                $_SESSION['tries'][$guess] = "green";
+                $_SESSION['victory'] = 1;
+                $_SESSION['wordPoint'] += 5; // Valeur arbitraire à changer
+            } else {
+                echo "Ce n'est pas le bon mot.<br>";
+                if (!isset($_SESSION['tries'][$guess])){
+                    $_SESSION['tries'][$guess] = "red";
+                    if ($_SESSION['tries_remaining'] - 2 <= 0){
+                        $_SESSION['tries_remaining'] = 0;
+                    }else{
+                        $_SESSION['tries_remaining'] -= 2;
+                    }
+                }
+            }
+        }
 
-                        $word_found = [];
+        $word_found = [];
 
-                        foreach ($word_decomposition as $character) {
-                            if (in_array($character, $_SESSION['letters_found'], true)) {
-                                $word_found[] = $character;
-                            } else {
-                                $word_found[] = '_';
-                            }
-                        }
+        foreach ($word_decomposition as $character) {
+            if (in_array($character, $_SESSION['letters_found'], true)) {
+                $word_found[] = $character;
+            } else {
+                $word_found[] = '_';
+            }
+        }
 
-                        echo implode(' ', $word_found) . '<br>';
-                        if (!in_array('_', $word_found, true)) {
-                            echo "Bravo, tu as trouvé le mot !";
-                            // Ajouter point ici
-                        }
-                        if ($_SESSION['tries_remaining'] == 0){
-                            echo "Vous avez perdu !";
-                        }
-                        
-
-                        if(isset($_SESSION['theme']) && $_SESSION['theme'] == 'zelda'){
-                            for ($i=0; $i < $_SESSION['tries_remaining'] ; $i++) { 
-                            ?>
-                            <img src="heart_zelda.png" alt="zelda coeur de l'infinie UwU" width=4%> 
-                        <?php }}
-                        
-                        if(isset($_SESSION['theme']) && $_SESSION['theme'] == 'minecraft'){
-                            for ($i=0; $i < $_SESSION['tries_remaining'] ; $i++) { 
-                            ?>
-                            <img src="Mineraft_heart.png" alt="zelda coeur de l'infinie UwU" width=4%> 
-                        <?php }}
-
-                        foreach($_SESSION['alphabet'] as $letter => $couleur){
-                            echo '<span class="letter_' . ($couleur ?? 'black') . '">' . htmlspecialchars($letter, ENT_QUOTES, 'UTF-8') . ' </span>';
-                        }
-                        
-                        echo '<h4 class="game_text"> Essais restant : ' . $_SESSION['tries_remaining'] . '/7</h4>';
-                        echo '<h4 class="game_text"> Essais : </h4>';
-                        foreach($_SESSION['tries'] as $letter => $couleur){
-                            echo '<span class="letter_' . ($couleur ?? 'black') . '">' . htmlspecialchars($letter, ENT_QUOTES, 'UTF-8') . ' </span>';
-                        }
-
-                        //Ajout admin
-                            $query = $dbh->prepare("SELECT admin FROM users WHERE pseudo = ?");
-                            $query->execute([$_SESSION['pseudo']]);
-                            $user = $query->fetch();
+        echo implode(' ', $word_found) . '<br>';
+        if (!in_array('_', $word_found, true)) {
+            echo "Bravo, tu as trouvé le mot !";
+        }
+        if ($_SESSION['tries_remaining'] == 0){
+            echo "Vous avez perdu !";
+        }
+        foreach($_SESSION['alphabet'] as $letter => $couleur){
+            echo '<span class="letter_' . ($couleur ?? 'black') . '">' . htmlspecialchars($letter, ENT_QUOTES, 'UTF-8') . ' </span>';
+        }
+        echo '<h4> Essais restant : ' . $_SESSION['tries_remaining'] . '/7</h4>';
+        echo '<h4> Essais : </h4>';
+        foreach($_SESSION['tries'] as $letter => $couleur){
+            echo '<span class="letter_' . ($couleur ?? 'black') . '">' . htmlspecialchars($letter, ENT_QUOTES, 'UTF-8') . ' </span>';
+        }
+        if(isset($_SESSION['victory'])){
+            echo count($_SESSION['tries']);
+            export_bdd($dbh, $_SESSION['userId'], $_SESSION['wordId'], $_SESSION['difficulty'], count($_SESSION['tries']), $_SESSION['victory'], $_SESSION['wordPoint']);
+        }else{
+            end_game($_SESSION['tries_remaining']);
+        }
 
                         if(isset($_POST['show_word'])){
                             echo '<h3 class="game_text">' . $_SESSION['word'];
@@ -213,6 +186,7 @@
                             
 
                             <?php
+                            $user = hello_user($dbh);
                                 if ($user && $user['admin'] == 1) {
                             ?>
                                 <form method="POST">

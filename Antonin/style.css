@@ -81,6 +81,8 @@ main{
 body{
     margin: 0;
     background: linear-gradient(45deg, rgb(86, 9, 68), rgb(117, 12, 12));
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 16px;
 }
 
 
@@ -117,11 +119,12 @@ body{
     flex-direction: row;
     background: linear-gradient(45deg, rgb(216, 134, 11), rgb(76, 4, 109), rgb(24, 172, 209));
     border: none;
-    padding: 6px;
+  
     border-radius: 50px;
     transition: all 0.5s;
     margin: 50px;
     padding: 30px;
+    cursor: url("curseur_kirby_32.png"), pointer;
 }
 .game_btn:hover{
     border-radius: 10px;
@@ -147,5 +150,39 @@ body{
 .choice{
     display: flex;
     flex-direction: row;
+}
+.Test_css{
+    
+}
+
+
+.container{
+    background-color: #0d9263;
+    padding: 1rem;
+    border-radius: 1rem 1rem 1rem 1rem;
+}
+
+.letter_green{
+    background-color: #67C787;
+    border: 1px solid #0F4C22;
+    border-radius: 0.7rem 0.7rem 0.7rem 0.7rem;
+    color: #0F4C22;
+}
+
+.letter_red{
+    background-color: #D46A6A;
+    border: 1px solid #801717;
+    border-radius: 0.7rem 0.7rem 0.7rem 0.7rem;
+    color: #801717;
+}
+
+.letter_green,
+.letter_red {
+    display: inline-flex;
+    width: fit-content;
+    padding: 0.25rem 0.5rem;
+    align-items: center;
+    justify-content: center;
+    margin: 0.15rem;
 }
 

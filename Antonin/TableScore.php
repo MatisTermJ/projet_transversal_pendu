@@ -1,6 +1,7 @@
 <?php
 require 'config.php';
 require 'functions.php';
+theme()
 ?>
 
 <!DOCTYPE html>
@@ -16,20 +17,11 @@ require 'functions.php';
         <?php
            
              if(isset($_POST['Easy'])){
-                 $recupScore = $dbh->prepare('SELECT * FROM scoreboard WHERE difficulty = "facile"');
-                 $recupScore -> execute();
-                while($score = $recupScore->fetch()){
-                
-                    {echo "Le pseudo = " . $score['pseudo'] . "/";
-                    echo "Les points =" . $score['points'] . "/";
-                    echo "La difficulté = " . $score['difficulty'] . "<br>"; }       
-            }}
-
+                save_game($dbh);      
+            }
         ?>
-            
-   
         <form method="post">
-            <button type="submit"><a href="Choix_Jeu.php">Retour</a></button>
+            <button name="retour">Retour</button>
             <button type="submit" name="Easy">Tableau des scores facile</button>
        
         </form>

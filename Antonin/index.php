@@ -71,7 +71,7 @@
         </div>       
     </header>
     <main>                  
-                <div>
+                <div class="Test_css">
                     <?php echo "Bonjour " . htmlspecialchars($_SESSION['pseudo']) . "<br>";?>  
                     <h2 class="title">Catalogue de jeu !</h2>
                 </div>
