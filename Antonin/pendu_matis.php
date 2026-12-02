@@ -25,6 +25,7 @@
             unset($_SESSION['difficulty'], $_SESSION['word']);
         }
         
+        
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -65,10 +66,7 @@
                         // On récupère la liste des mots pour faire un tirage aléatoire
 
                         if(!isset($_SESSION['userId'])){    
-            $users = interrogation_bdd($dbh, 'id', 'users', 'pseudo', $_SESSION['pseudo']);
-            if ($users !== false) {
-                $_SESSION['userId'] = $users['id'];
-            }}
+                        }
 
         init($dbh);
         
@@ -157,13 +155,12 @@
         foreach($_SESSION['tries'] as $letter => $couleur){
             echo '<span class="letter_' . ($couleur ?? 'black') . '">' . htmlspecialchars($letter, ENT_QUOTES, 'UTF-8') . ' </span>';
         }
+        coeur();
+        end_game($_SESSION['tries_remaining']);
         if(isset($_SESSION['victory'])){
             echo count($_SESSION['tries']);
-            export_bdd($dbh, $_SESSION['userId'], $_SESSION['wordId'], $_SESSION['difficulty'], count($_SESSION['tries']), $_SESSION['victory'], $_SESSION['wordPoint']);
-        }else{
-            end_game($_SESSION['tries_remaining']);
+            export_bdd($dbh, $_SESSION['id'], $_SESSION['wordId'], $_SESSION['difficulty'], count($_SESSION['tries']), $_SESSION['victory'], $_SESSION['wordPoint']);
         }
-
                         if(isset($_POST['show_word'])){
                             echo '<h3 class="game_text">' . $_SESSION['word'];
                         }
