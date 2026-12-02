@@ -10,8 +10,8 @@
     $games = game_list($dbh);
     $user = hello_user($dbh);  
 
-        if (!isset($_SESSION['id']) || $_SESSION['id'] < 1 || $_SESSION['id'] > count($games)) {
-            $_SESSION['id'] = 1;
+        if (!isset($_SESSION['id_games']) || $_SESSION['id_games'] < 1 || $_SESSION['id_games'] > count($games)) {
+            $_SESSION['id_games'] = 1;
         }
     game($games);
     choix_de_jeu($games);
@@ -86,7 +86,7 @@
                                         <span>
                                             <?php
                                                 foreach($games as $game){
-                                                    if($game['id'] == $_SESSION['id']){
+                                                    if($game['id_games'] == $_SESSION['id_games']){
                                                     echo htmlspecialchars($game['name']) . "<br>";          
                                                     echo htmlspecialchars($game['description']);
                                                     }

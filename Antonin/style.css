@@ -86,9 +86,6 @@ body{
     min-height: 100vh;
     background-repeat: no-repeat;
 }
-
-
-
 .connect_btn{
     background: linear-gradient(45deg, rgb(216, 134, 11), rgb(76, 4, 109), rgb(24, 172, 209));
     border: none;
@@ -107,15 +104,9 @@ body{
     50% {box-shadow: 0px 0px 20px 20px rgb(235, 167, 84);}
     100%{box-shadow: 0px 0px 20px 10px rgb(147, 93, 26);}
 }
-
-
 .imgg{
     border-radius: 50px;
 }
-
-
-
-
 .game_btn{
     display: flex;
     flex-direction: row;
@@ -136,9 +127,6 @@ body{
 .game_btn:active{
     background: linear-gradient(10deg, red, darkcyan, green);  
 }
-
-
-
 .game_text{
     font-weight: 600;
     color: white;
@@ -152,20 +140,17 @@ body{
     display: flex;
     flex-direction: row;
 }
-
 .container{
     background-color: #0d9263;
     padding: 1rem;
     border-radius: 1rem 1rem 1rem 1rem;
 }
-
 .letter_green{
     background-color: #67C787;
     border: 1px solid #0F4C22;
     border-radius: 0.7rem 0.7rem 0.7rem 0.7rem;
     color: #0F4C22;
 }
-
 .letter_red{
     background-color: #D46A6A;
     border: 1px solid #801717;

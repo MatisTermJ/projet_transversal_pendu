@@ -1,5 +1,6 @@
 
 <?php
+
     require 'config.php';
     if(isset($_POST['envoie'])){
         if(!empty($_POST['email']) AND !empty($_POST['password'])){
@@ -17,7 +18,7 @@
                 // 3. On extrait le pseudo directement depuis les données trouvées en base ($user)
                 $_SESSION['pseudo'] = $user['pseudo']; 
                 $_SESSION['email'] = $email;
-                $_SESSION['id'] = $user['id'];
+                $_SESSION['id'] = (int) $user['id'];
                 
                 header('Location: index.php');
             }else{

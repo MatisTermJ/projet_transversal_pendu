@@ -4,56 +4,54 @@
             if (isset($_POST['Zelda'])){
                 $_SESSION['theme'] = 'zelda';
                 header('Location: pendu_matis.php');
-              
-                ?>
-                <div class ="background">
-                </div>
-           <?php
-
             }elseif(isset($_POST['Minecraft'])){
                 $_SESSION['theme'] = 'minecraft';
-                header('Location: pendu_matis.php');
-             
+                header('Location: pendu_matis.php');           
             }elseif(isset($_POST['Endfield'])){
                 $_SESSION['theme'] = 'endfield';
-                header('Location: pendu_matis.php');
-              
+                header('Location: pendu_matis.php');    
             }elseif(isset($_POST['retour'])){
                 header('Location: index.php');
             }
           }
-
     function connect(){
         if(isset($_POST['connect'])){
         header('Location: Connexion.php');
     }
-    };
-    function game($games){
-    if (isset($_POST['pendu'])) {
+    }
+    function choix_de_jeu($games) {
+    if (!empty($games)) {
+        if (!isset($_SESSION['id_games'])) {
+            $_SESSION['id_games'] = (int) $games[0]['id_games'];
+        }
+        if (isset($_POST['bouton'])) {
+            $_SESSION['id_games'] = ($_SESSION['id_games'] % count($games)) + 1;
+        }
+    }
+}
+
+function game($games) {
+    if (isset($_POST['pendu']) && isset($_SESSION['id_games'])) {
         foreach ($games as $game) {
-            if ($game['id'] == $_SESSION['id']) {
+            if ($game['id_games'] == $_SESSION['id_games']) {
                 header('Location: ' . $game['page_link']);
                 exit;
             }
         }
     }
 }
-    function choix_de_jeu($games){
-        if(isset($_POST['bouton'])){
-            $_SESSION['id'] = $_SESSION['id'] % count($games) + 1;
-        }
-    };
+    
 
     function register(){
         if(isset($_POST['register'])){
         header('Location: Register.php');
     }
-    };
+    }
     function deconnect(){
        if(isset($_POST['deco'])){
         unset($_SESSION['pseudo']);
     }
-    };
+    }
     function hello_user($dbh){
         if (!isset($_SESSION['pseudo'])) {
         return false;
@@ -106,7 +104,7 @@
         }
     }
     function game_list(PDO $dbh){
-                        $query = $dbh->prepare("SELECT name, description, page_link, id FROM list_of_game");
+                        $query = $dbh->prepare("SELECT name, description, page_link, id_games FROM list_of_game");
                         $query->execute();
                         return $query->fetchAll(PDO::FETCH_ASSOC);
     }
@@ -118,30 +116,34 @@
             die("Erreur lors de la récupération des données : " . $e->getMessage());
             }
     }
-    function save_game(PDO $dbh, bool $victory){
-                $query = $dbh->prepare("SELECT id FROM users WHERE pseudo=?");
-                $query->execute([$_SESSION['pseudo']]);
-                $users = $query->fetchColumn();
+    
 
-                $query = $dbh->prepare("SELECT id, word_point FROM words WHERE word=?");
-                $query->execute([$_SESSION['word']]);
-                $word = $query->fetch(PDO::FETCH_ASSOC);
-                         
-                    $points   = $victory ? (int) $word['word_point'] : 0;
-                    $attempts = 7 - $_SESSION['tries_remaining'];
-
-                    $q = $dbh->prepare("
-                        INSERT INTO games (user_id, word_id, difficulty, attempts, victory, points, created_at)
-                        VALUES (?, ?, ?, ?, ?, ?, NOW())
-                    ");
-                    $q->execute([$users, $word['id'], $_SESSION['difficulty'], $attempts, $victory ? 1 : 0, $points]);
-
-                    $_SESSION['game_saved'] = true;
+    function save_game(PDO $dbh, bool $victory) {
+    $userId = $_SESSION['id'] ?? $_SESSION['user_id'] ?? null;
+    if (!$userId || !isset($_SESSION['word']) || !empty($_SESSION['game_saved'])) {
+        return;
     }
-    
-    
 
+    $word = interrogation_bdd($dbh, 'id, word_point', 'words', 'word', $_SESSION['word']);
+    if (!$word) {
+        return;
+    }
 
+    $points   = $victory ? (int) $word['word_point'] : -5;
+    $attempts = 7 - (int) ($_SESSION['tries_remaining'] ?? 7);
+
+    export_bdd(
+        $dbh,
+        (int) $userId,
+        (int) $word['id'],
+        $_SESSION['difficulty'] ?? 'easy',
+        $attempts,
+        $victory ? 1 : 0,
+        $points
+    );
+
+    $_SESSION['game_saved'] = true;
+}
 
 
     function interrogation_bdd($dbh, $select, $table, $where, $arg){
@@ -154,20 +156,35 @@
     }
 }
 
+function score_board($dbh, string $difficulty) {
+    $query = $dbh->prepare("
+        SELECT
+            users.id AS user_id,
+            users.pseudo,
+            games.difficulty,
+            words.theme,
+            SUM(games.points) AS points
+        FROM games
+        JOIN users ON users.id = games.user_id
+        JOIN words ON words.id = games.word_id
+        WHERE games.difficulty = ? AND words.theme = ?
+        GROUP BY users.id, users.pseudo, games.difficulty, words.theme
+        ORDER BY points DESC
+    ");
+    $query->execute([$difficulty, $theme]);
+    return $query->fetchAll(PDO::FETCH_ASSOC);
+}
+
+
 function init($dbh){
-    if (!isset($_SESSION['difficulty'])){
-        $_SESSION['difficulty'] = 'Medium';
-    }
-    if (!isset($_SESSION['theme'])){
-        $_SESSION['theme'] = 'Zelda';
-    }
+   
     if (!isset($_SESSION['tries_remaining'])) {
         $_SESSION['tries_remaining'] = 7;
     }
 
-    if ($_SESSION['difficulty'] === 'Easy'){
+    if ($_SESSION['difficulty'] === 'easy'){
         $_SESSION['reveal_letter'] = 2;
-    }elseif ($_SESSION['difficulty'] === 'Medium'){
+    }elseif ($_SESSION['difficulty'] === 'medium'){
         $_SESSION['reveal_letter'] = 1;
     }else{
         $_SESSION['reveal_letter'] = null;
@@ -226,8 +243,29 @@ function export_bdd($dbh, $user_id, $word_id, $difficulty, $attemps, $victory, $
         ]);
     }catch (PDOException $e) {
     die("Erreur lors de l'exportation des données : " . $e->getMessage());
+    
     }
+    $_SESSION['list_words'] = null;
+}
 
+
+
+
+
+
+
+function coeur(){
+     if(isset($_SESSION['theme']) && $_SESSION['theme'] == 'zelda'){
+                            for ($i=0; $i < $_SESSION['tries_remaining'] ; $i++) { 
+                            ?>
+                            <img src="heart_zelda.png" alt="zelda coeur de l'infinie UwU" width=4%> 
+                        <?php }}
+                        
+                        if(isset($_SESSION['theme']) && $_SESSION['theme'] == 'minecraft'){
+                            for ($i=0; $i < $_SESSION['tries_remaining'] ; $i++) { 
+                            ?>
+                            <img src="Mineraft_heart.png" alt="zelda coeur de l'infinie UwU" width=4%> 
+                        <?php }}
 }
 
 ?>
