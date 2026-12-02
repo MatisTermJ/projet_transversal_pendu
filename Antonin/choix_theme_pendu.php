@@ -27,6 +27,9 @@ theme();
                     <button  name="Minecraft" class="connect_btn"> <img src="minecraft.jpg" alt="minecraft"width=100px class="imgg">Thème mot Minecraft</button><br>
                     <button  name="Endfield" class="connect_btn"><img src="endfield.jpg" alt="endfield"width=100px class="imgg">Thème mot endfield</button><br>
                 </div>
+                <br>
+                <div class="rule_bouton">
+                    <button  name="Regles" class="connect_btn"><img src="logo-regles-de-jeux.jpg" alt="mojo" width=100px class="imgg">Règles du jeu du pendu</button><br>
         </form>
     </main>
 </body>

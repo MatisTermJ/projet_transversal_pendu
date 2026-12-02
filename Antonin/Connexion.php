@@ -1,8 +1,9 @@
+
 <?php
 
     require 'config.php';
     if(isset($_POST['envoie'])){
-        if(!empty($_POST['password']) AND !empty($_POST['email'])){
+        if(!empty($_POST['email']) AND !empty($_POST['password'])){
             $email = htmlspecialchars($_POST['email']);
            
             // 1. On cherche l'utilisateur uniquement par son email
@@ -40,12 +41,12 @@
     </header>
     <main>
         <button class="connect_btn">
-            <a href="index.php" >retourner a la home page</a>
+            <a href="index.php" >Retourner à la home page</a>
         </button>
         <form method="POST" align="center">
            
-            <input type="password" name="password" placeholder="PassWord" autocomplete="off"><br>
             <input type="email" name="email" placeholder="Tanoxy@gmail.com" autocomplete="off"><br>
+            <input type="password" name="password" placeholder="PassWord" autocomplete="off"><br>
             <input type="submit" name="envoie">
         </form>
     </main>
