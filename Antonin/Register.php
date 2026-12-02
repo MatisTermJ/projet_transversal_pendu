@@ -50,13 +50,16 @@ if(filter_var($email, FILTER_VALIDATE_EMAIL) &&
             <a href="homepage.php">Retourner a la home page</a>
         </button>
         <div class="register">
-        <form method="POST" align="center">
-            <input type="text" name="pseudo" placeholder="Tanoxy" autocomplete="off"><br>
-            <input type="email" name="email" placeholder="Tanoxy@gmail.com" autocomplete="off"><br>
-            <input type="password" name="password" placeholder="PassWord" autocomplete="off"><br>
+            <form method="POST" align="center">
+                <label for="pseudo">Pseudo : </label>
+                <input type="text" name="pseudo" placeholder="Tanoxy" autocomplete="off"></br>
+                <label for="pseudo">Email : </label>
+                <input type="email" name="email" placeholder="Tanoxy@gmail.com" autocomplete="off"></br>
+                <label for="pseudo">Password : </label>
+                <input type="password" name="password" placeholder="PassWord" autocomplete="off"></br>
 
-            <input type="submit" name="envoie">
-        </form>
+                <input type="submit" name="envoie">
+            </form>
         </div>
     </main>
     <footer>

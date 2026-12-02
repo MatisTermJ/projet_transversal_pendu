@@ -83,6 +83,8 @@ body{
     background: linear-gradient(45deg, rgb(86, 9, 68), rgb(117, 12, 12));
     font-family: 'Times New Roman', Times, serif;
     font-size: 16px;
+    min-height: 100vh;
+    background-repeat: no-repeat;
 }
 
 
@@ -150,10 +152,6 @@ body{
     display: flex;
     flex-direction: row;
 }
-.Test_css{
-    
-}
-
 
 .container{
     background-color: #0d9263;
@@ -187,8 +185,37 @@ body{
 
 /*S'inscrire-Connexion-Déconnexion*/
 .register{
-    background: linear-gradient(45deg, rgb(216, 134, 11), rgb(76, 4, 109), rgb(24, 172, 209));
+    background: radial-gradient(circle, #F6C4A3, #FF7F50);
+    max-width: 500px;
+    margin: 50px auto;
+    padding: 30px;
+    border: 2px solid rgba(255, 255, 255, 0.2);
     border-radius: 20px;
-    padding: 20px 40px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(10px);
+    color: white;
 }
+form button,
+form input {
+    all: unset;
+    cursor: pointer;
+    font: inherit;
+    display: flex;
+    border-radius: 20px;
+    border: 2px solid #FF7F50;
+    padding: 10px;
+    margin: 10px auto;
+    justify-content: center;
+    color: #2F3E47;
+    
+}
+form label{
+    font-weight: bold;
+    color: #2F3E47;
+}
+input::placeholder {
+    color: #2F3E47;
+    opacity: 0.5;
+}
+
 
