@@ -109,12 +109,5 @@
                         $query = $dbh->prepare("SELECT name, description, page_link, id FROM list_of_game");
                         $query->execute();
                         return $query->fetchAll(PDO::FETCH_ASSOC);
-    }
-    
-    function save_game(){
-                $points = point($victory);
-                $_SESSION['points'] = ($_SESSION['points'] ?? 0) + $points;
-                
-    }
-    
+    }    
 ?>

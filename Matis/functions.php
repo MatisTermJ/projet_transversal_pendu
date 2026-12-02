@@ -83,6 +83,7 @@ function export_bdd($dbh, $user_id, $word_id, $difficulty, $attemps, $victory, $
     }catch (PDOException $e) {
     die("Erreur lors de l'exportation des données : " . $e->getMessage());
     }
+    $_SESSION['list_words'] = null;
 
 }
 

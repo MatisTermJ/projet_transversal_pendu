@@ -38,12 +38,14 @@ if(isset($_POST['envoie'])){
         <button>
             <a href="homepage.php">retourner a la home page</a>
         </button>
+        <div class="register">
         <form method="POST" align="center">
             <input type="text" name="pseudo" placeholder="Tanoxy" autocomplete="off"><br>
             <input type="password" name="password" placeholder="PassWord" autocomplete="off"><br>
             <input type="email" name="email" placeholder="Tanoxy@gmail.com" autocomplete="off"><br>
             <input type="submit" name="envoie">
         </form>
+        </div>
     </main>
     <footer>
     </footer>
