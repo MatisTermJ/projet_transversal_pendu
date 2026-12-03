@@ -89,9 +89,9 @@ function game($games) {
              ?>
             <div class="difficulty" >
                 <form method="POST" name="diff">
-                    <button name="Easy" class="connect_btn"><img src="minecraft_peacful.jpg" alt="zelda" width=120px class="imgg"></button>
-                    <button name="Medium" class="connect_btn"><img src="minecraft_medium.jpg" alt="medium zelda" width=130px class="imgg"></button>
-                    <button name="Hard" class="connect_btn"><img src="minecraft_hard.jpg" alt="hard zelda" width=70px class="imgg"></button>
+                    <button name="Easy" class="connect_btn"><img src="facille_AKE.png" alt="zelda" width=130px class="imgg"></button>
+                    <button name="Medium" class="connect_btn"><img src="moyen_AKE.png" alt="medium zelda" width=130px class="imgg"></button>
+                    <button name="Hard" class="connect_btn"><img src="difficile_AKE.png" alt="hard zelda" width=130px class="imgg"></button>
                 </form>
             </div>
              <?php
@@ -272,7 +272,15 @@ function coeur(){
                         if(isset($_SESSION['theme']) && $_SESSION['theme'] == 'minecraft'){
                             for ($i=0; $i < $_SESSION['tries_remaining'] ; $i++) { 
                             ?>
-                            <img src="Mineraft_heart.png" alt="zelda coeur de l'infinie UwU" width=4%> 
+                            <img src="Mineraft_heart.png" alt="zelda coeur de l'infinie UwU" width=4%>
+                             
+                        <?php }}
+
+                        if(isset($_SESSION['theme']) && $_SESSION['theme'] == 'endfield'){
+                            for ($i=0; $i < $_SESSION['tries_remaining'] ; $i++) { 
+                            ?>
+                            <img src="hearth AKE.png" alt="endfield coeur de l'infinie UwU" width=4%>
+                             
                         <?php }}
 }
 
