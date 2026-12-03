@@ -34,6 +34,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="style.css">
     <title>tchitcho</title>
 </head>
 <body >
@@ -43,12 +44,16 @@
         <button class="connect_btn">
             <a href="index.php" >Retourner à la home page</a>
         </button>
-        <form method="POST" align="center">
-           
-            <input type="email" name="email" placeholder="Tanoxy@gmail.com" autocomplete="off"><br>
-            <input type="password" name="password" placeholder="PassWord" autocomplete="off"><br>
-            <input type="submit" name="envoie">
-        </form>
+        <div class="register">
+            <form method="POST" align="center">
+            
+                <label for="pseudo">Email : </label>
+                <input type="email" name="email" placeholder="Tanoxy@gmail.com" autocomplete="off"><br>
+                <label for="pseudo">Password : </label>
+                <input type="password" name="password" placeholder="Password" autocomplete="off"><br>
+                <input type="submit" name="envoie">
+            </form>
+        </div>
     </main>
     <footer>
     </footer>

@@ -180,7 +180,7 @@ body{
     backdrop-filter: blur(10px);
     color: white;
 }
-form button,
+.register form button,
 form input {
     all: unset;
     cursor: pointer;
