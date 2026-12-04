@@ -152,7 +152,7 @@ CREATE TABLE IF NOT EXISTS `words` (
 --
 
 INSERT INTO `words` (`id`, `word`, `difficulty`, `theme`, `word_point`) VALUES
-(1, 'goron', 'medium', 'zelda', 10),
+(1, 'goron', 'medium', 'zelda', 5),
 (2, 'link', 'easy', 'zelda', 3),
 (3, 'link', 'medium', 'zelda', 5),
 (4, 'ganondorf', 'hard', 'zelda', 0),
@@ -160,11 +160,11 @@ INSERT INTO `words` (`id`, `word`, `difficulty`, `theme`, `word_point`) VALUES
 (6, 'tingle', 'medium', 'zelda', 0),
 (7, 'epona', 'medium', 'zelda', 0),
 (8, 'triforce', 'easy', 'zelda', 0),
-(9, 'Bedrock', 'easy', 'minecraft', 50),
-(10, 'Steve', 'hard', 'minecraft', 40),
+(9, 'Bedrock', 'easy', 'minecraft', 3),
+(10, 'Steve', 'hard', 'minecraft', 10),
 (11, 'Arcane', 'easy', 'endfield', 10),
 (12, 'rossi', 'easy', 'endfield', 0),
-(13, 'Alesh', 'medium', 'endfield', 40),
+(13, 'Alesh', 'medium', 'endfield', 5),
 (14, 'estella', 'medium', 'endfield', 0),
 (15, 'link', 'easy', 'zelda', 3),
 (16, 'zelda', 'easy', 'zelda', 3),
