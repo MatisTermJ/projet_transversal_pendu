@@ -190,13 +190,14 @@ function init($dbh){
         $_SESSION['reveal_letter'] = null;
     }
     if(isset($_SESSION['difficulty'])){
-        if(isset($_SESSION['previous_difficulty'])){
-            if($_SESSION['previous_difficulty'] === $_SESSION['difficulty']){
-                $_SESSION['list_words'] = null;
-            }
-        }else{
-            $_SESSION['previous_difficulty'] = $_SESSION['difficulty'];
+       if (!isset($_SESSION['previous_difficulty']) || !isset($_SESSION['previous_theme'])) {
+            $_SESSION['list_words'] = null;
+        } elseif ($_SESSION['previous_difficulty'] !== $_SESSION['difficulty'] || $_SESSION['previous_theme'] !== $_SESSION['theme']) {
+            $_SESSION['list_words'] = null;
         }
+
+$_SESSION['previous_difficulty'] = $_SESSION['difficulty'];
+$_SESSION['previous_theme'] = $_SESSION['theme'];
     }
     if(!isset($_SESSION['list_words'])){
         $query = $dbh->prepare("SELECT word FROM words WHERE difficulty = ? AND theme = ?");

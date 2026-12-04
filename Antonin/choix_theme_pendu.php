@@ -1,7 +1,9 @@
 <?php
 require "config.php";
 require "functions.php";
-theme();       
+theme(); 
+
+
 ?>
 
 <!DOCTYPE html>
