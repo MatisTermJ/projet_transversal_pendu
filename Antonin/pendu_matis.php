@@ -33,7 +33,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <title>jean du jeu</title>
+    <title>Jeu du pendu</title>
 </head>
 <body>
     <main>
@@ -142,41 +142,41 @@
             echo count($_SESSION['tries']);
             export_bdd($dbh, $_SESSION['id'], $_SESSION['wordId'], $_SESSION['difficulty'], count($_SESSION['tries']), $_SESSION['victory'], $_SESSION['wordPoint']);
         }
-                        if(isset($_POST['show_word'])){
-                            echo '<h3 class="game_text">' . $_SESSION['word'];
-                        }
-                        ?>
+        if(isset($_POST['show_word'])){
+            echo '<h3 class="game_text">' . $_SESSION['word'];
+        }
+        ?>
                         
 
-                        <span class="btn_game">
-                            <form method="POST">
-                                <?php if ($_SESSION['tries_remaining'] > 0): ?>
-                                    <input type="text" placeholder="pamplemousse" name="word_test">
-                                    <button name="word_button" class="connect_btn" autocomplete="off">Tester le mot</button><br>
+            <span class="btn_game">
+                <form method="POST">
+                    <?php if ($_SESSION['tries_remaining'] > 0): ?>
+                        <input type="text" placeholder="pamplemousse" name="word_test">
+                        <button name="word_button" class="connect_btn" autocomplete="off">Tester le mot</button><br>
 
-                                    <input type="text" placeholder="A, a, ..." name="letter_test">
-                                    <button name="letter_button" class="connect_btn" autocomplete="off">Tester la lettre</button><br>
-                                <?php endif; ?>
-                                <form method="POST">
-                                    <button name="new_word" class="connect_btn">Nouveau mot</button>
-                                </form>
-                            </form>
-                            
+                        <input type="text" placeholder="A, a, ..." name="letter_test">
+                        <button name="letter_button" class="connect_btn" autocomplete="off">Tester la lettre</button><br>
+                    <?php endif; ?>
+                    <form method="POST">
+                        <button name="new_word" class="connect_btn">Nouveau mot</button>
+                    </form>
+                </form>
+                
 
-                            <?php
-                            $user = hello_user($dbh);
-                                if ($user && $user['admin'] == 1) {
-                            ?>
-                                <form method="POST">
-                                    <button name="show_word" class="connect_btn">Montrer le mot</button>
-                                </form>
-                            <?php }?>
-                        </span>
-                    </main>
-                    <footer>
+                <?php
+                $user = hello_user($dbh);
+                    if ($user && $user['admin'] == 1) {
+                ?>
+                    <form method="POST">
+                        <button name="show_word" class="connect_btn">Montrer le mot</button>
+                    </form>
+                <?php }?>
+            </span>
+        </main>
+        <footer>
 
-                    </footer>
-                    
-                </body>
+        </footer>
+        
+    </body>
     <?php }?> 
 </html>
