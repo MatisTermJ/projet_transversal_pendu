@@ -50,14 +50,14 @@
         
         // Voir pour les caractères spéciaux, pour les points, pour le message de fin, pour le début en révélant X lettres, garder l'historique de parties en insérant chaque parties dans la base de données...  
         if(isset($_SESSION['difficulty'])){
+<<<<<<< HEAD
                       
                         
                        
                         
-                        // On récupère la liste des mots pour faire un tirage aléatoire
-
-                        if(!isset($_SESSION['userId'])){    
-                        }
+                        
+=======
+>>>>>>> 9aa20101e33a03784483e155291b931e81257ea5
 
         init($dbh);
         
@@ -162,10 +162,10 @@
                             <form method="POST">
                                 <?php if ($_SESSION['tries_remaining'] > 0): ?>
                                     <input type="text" placeholder="pamplemousse" name="word_test">
-                                    <button name="word_button" class="connect_btn">Tester le mot</button><br>
+                                    <button name="word_button" class="connect_btn" autocomplete="off">Tester le mot</button><br>
 
                                     <input type="text" placeholder="A, a, ..." name="letter_test">
-                                    <button name="letter_button" class="connect_btn">Tester la lettre</button><br>
+                                    <button name="letter_button" class="connect_btn" autocomplete="off">Tester la lettre</button><br>
                                 <?php endif; ?>
                                 <form method="POST">
                                     <button name="new_word" class="connect_btn">Nouveau mot</button>

@@ -3,8 +3,6 @@
     require 'functions.php';
 
 
-session_start();
-
 if (isset($_POST['retour'])) {
     header('Location: choix_theme_pendu.php');
     exit();
