@@ -45,7 +45,7 @@
         <?php if(!isset($_SESSION['difficulty']) || isset($_POST['new_word'])){
             difficulty_img();
           }
-          echo $_SESSION['difficulty'];
+          
         
         
         // Voir pour les caractères spéciaux, pour les points, pour le message de fin, pour le début en révélant X lettres, garder l'historique de parties en insérant chaque parties dans la base de données...  
