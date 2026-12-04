@@ -58,7 +58,7 @@ if(isset($_POST['envoie'])){
 }
 ?>
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -78,12 +78,13 @@ if(isset($_POST['envoie'])){
                     <p role="alert"><?php echo htmlspecialchars($error, ENT_QUOTES, 'UTF-8'); ?></p>
                 <?php endforeach; ?>
                 <label for="pseudo">Pseudo : </label>
-                <input type="text" id="pseudo" name="pseudo" placeholder="Ex: Tyché" autocomplete="off" value="<?php echo isset($_POST['pseudo']) ? htmlspecialchars($_POST['pseudo'], ENT_QUOTES, 'UTF-8') : ''; ?>" required><br>
-                <label for="email">Email : </label>
-                <input type="email" id="email" name="email" placeholder="Ex: Tyché@gmail.com" autocomplete="off" value="<?php echo isset($_POST['email']) ? htmlspecialchars($_POST['email'], ENT_QUOTES, 'UTF-8') : ''; ?>" required><br>
-                <label for="password">Mot de passe :</label>
-                <input type="password" id="password" name="password" placeholder="Mot de passe" autocomplete="new-password" minlength="8" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*[0-9])(?=.*[^a-zA-Z0-9]).{8,}" title="8 caractères minimum, avec une majuscule, une minuscule, un chiffre et un caractère spécial." required><br>
-                <input type="submit" name="envoie"value="Créer le compte">
+                <input type="text" name="pseudo" placeholder="Tanoxy" autocomplete="off"></br>
+                <label for="pseudo">Email : </label>
+                <input type="email" name="email" placeholder="Tanoxy@gmail.com" autocomplete="off"></br>
+                <label for="pseudo">Password : </label>
+                <input type="password" name="password" placeholder="Password" autocomplete="off"></br>
+
+                <input type="submit" name="envoie">
             </form>
         </div>
     </main>

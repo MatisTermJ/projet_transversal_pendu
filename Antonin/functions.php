@@ -189,11 +189,22 @@ function init($dbh){
     }else{
         $_SESSION['reveal_letter'] = null;
     }
-    if(!isset($_SESSION['list_words']) or count($_SESSION['list_words']) <= 0){
+    if(isset($_SESSION['difficulty'])){
+       if (!isset($_SESSION['previous_difficulty']) || !isset($_SESSION['previous_theme'])) {
+            $_SESSION['list_words'] = null;
+        } elseif ($_SESSION['previous_difficulty'] !== $_SESSION['difficulty'] || $_SESSION['previous_theme'] !== $_SESSION['theme']) {
+            $_SESSION['list_words'] = null;
+        }
+
+$_SESSION['previous_difficulty'] = $_SESSION['difficulty'];
+$_SESSION['previous_theme'] = $_SESSION['theme'];
+    }
+    if(!isset($_SESSION['list_words'])){
         $query = $dbh->prepare("SELECT word FROM words WHERE difficulty = ? AND theme = ?");
         $query->execute([$_SESSION['difficulty'], $_SESSION['theme']]);
         $_SESSION['list_words'] = $query->fetchAll(PDO::FETCH_COLUMN);
     }
+    
 }
 
 
