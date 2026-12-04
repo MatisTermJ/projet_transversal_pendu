@@ -69,8 +69,8 @@ if(isset($_POST['envoie'])){
     <header>
     </header>
     <main>
-        <button>
-            <a href="homepage.php">Retourner a la home page</a>
+        <button class="connect_btn">
+            <a href="index.php" >Return to the principal page</a>
         </button>
         <div class="register">
             <form method="POST" align="center">

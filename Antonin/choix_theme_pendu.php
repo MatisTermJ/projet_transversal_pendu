@@ -25,13 +25,13 @@ theme();
         <form method="POST">
            <br>
                 <div class="theme_bouton">
-                    <button  name="Zelda" class="connect_btn"><img src="mojo.jpg" alt="mojo" width=100px class="imgg">Thème mot Zelda</button><br>
-                    <button  name="Minecraft" class="connect_btn"> <img src="minecraft.jpg" alt="minecraft"width=100px class="imgg">Thème mot Minecraft</button><br>
-                    <button  name="Endfield" class="connect_btn"><img src="endfield1.jpg" alt="endfield"width=100px class="imgg">Thème mot endfield</button><br>
+                    <button name="Zelda" class="connect_btn theme-zelda"><img src="mojo.jpg" alt="mojo" width=100px class="imgg">Zelda Theme</button><br>
+                    <button name="Minecraft" class="connect_btn theme-minecraft"><img src="minecraft.jpg" alt="minecraft" width=100px class="imgg">Minecraft Theme</button><br>
+                    <button name="Endfield" class="connect_btn theme-endfield"><img src="endfield1.jpg" alt="endfield" width=100px class="imgg">Arknight : Endfield Theme</button><br>
                 </div>
                 <br>
                 <div class="rule_bouton">
-                    <button name="Règles" formaction="rule_pendu.php" class="connect_btn"><img src="logo-regles-de-jeux.jpg" alt="logo-regles-de-jeux" width=100px class="imgg">Règles du jeu du pendu</button><br>
+                    <button name="Règles" formaction="rule_pendu.php" class="connect_btn">Game rules</button><br>
                 </div>
         </form>
     </main>

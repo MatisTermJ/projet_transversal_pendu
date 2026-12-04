@@ -2,16 +2,10 @@
     border: 2px solid rgb(109, 67, 188);
     color: rgb(227, 137, 26);
 }
-.Title{
+.title{
     display: flex;
     justify-content: start;
     align-items: start;
-}
-.bouton_connection{
-    display: flex;
-    justify-content: end;
-    align-items: start;
-    flex-direction: row;
 }
 .img{
     display: flex;
@@ -73,6 +67,11 @@ main{
     justify-content: center;
    
 }
+.theme_bouton .connect_btn{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
 .bouton_theme{
     margin-right: 100px;
 }
@@ -85,27 +84,9 @@ body{
     min-height: 100vh;
     background-repeat: no-repeat;
 }
-.connect_btn{
-    background: linear-gradient(45deg, rgb(216, 134, 11), rgb(76, 4, 109), rgb(24, 172, 209));
-    border: none;
-    padding: 6px;
-    border-radius: 50px;
-    transition: all 0.5s;
-    
-}
-.connect_btn:hover{
-    border-radius: 10px;
-    border: 2px solid white;
-    animation: btn_anim 2s linear infinite;
-}
-@keyframes btn_anim{
-    0% {box-shadow: 0px 0px 20px 10px rgb(147, 93, 26);}
-    50% {box-shadow: 0px 0px 20px 20px rgb(235, 167, 84);}
-    70% {box-shadow: 12px 18px 40px 70px rgb(12, 34, 103)}
-    100%{box-shadow: 0px 0px 20px 10px rgb(147, 93, 26);}
-}
+
 .imgg{
-    border-radius: 50px;
+    border-radius: 20px;
 }
 .game_btn{
     display: flex;
@@ -130,11 +111,6 @@ body{
 .game_text{
     font-weight: 600;
     color: white;
-}
-.btn_game{
-    display: flex;
-    flex-direction: column;
-    align-items: end;
 }
 .choice{
     display: flex;
@@ -201,4 +177,68 @@ form label{
 input::placeholder {
     color: #2F3E47;
     opacity: 0.5;
+}
+
+/*Boutons*/
+.theme-zelda{
+    --btn-clair: #CA010C;
+    --btn-fonce: #7D0609;
+}
+.theme-minecraft{
+    --btn-clair: #a8d878;
+    --btn-fonce: #4f8a3b;
+}
+.theme-endfield{
+    --btn-clair: #fffce6;
+    --btn-fonce: #FFE72E;
+}
+.connect_btn{
+    background: radial-gradient(circle, var(--btn-clair, #F6C4A3), var(--btn-fonce, #FF7F50));
+    border: none;
+    padding: 6px;
+    border-radius: 25px;
+    transition: all 0.5s;
+    margin: 10px;
+    
+}
+.connect_btn:hover{
+    border-radius: 25px;
+    border: 2px solid white;
+    animation: btn_anim 2s linear infinite;
+}
+.connect_btn a{
+    text-decoration: none;
+    color: #2F3E47;
+}
+@keyframes btn_anim {
+    0%, 100% {
+        box-shadow: 0 0 10px 2px rgb(147, 93, 26);
+    }
+    50% {
+        box-shadow: 0 0 24px 6px rgb(235, 167, 84);
+    }
+}
+.arrow_btn {
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+.btn_game{
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+}
+.buttons_connection{
+    display: flex;
+    justify-content: end;
+    align-items: start;
+    flex-direction: row;
+}
+
+h1{
+    font-size: 50px;
+}
+h2{
+    font-size: 35px;
+    color: rgb(227, 137, 26);
 }
