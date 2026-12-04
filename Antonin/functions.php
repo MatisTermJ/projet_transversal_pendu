@@ -190,7 +190,6 @@ function init($dbh){
         $_SESSION['reveal_letter'] = null;
     }
     if(isset($_SESSION['difficulty'])){
-<<<<<<< HEAD
        if (!isset($_SESSION['previous_difficulty']) || !isset($_SESSION['previous_theme'])) {
             $_SESSION['list_words'] = null;
         } elseif ($_SESSION['previous_difficulty'] !== $_SESSION['difficulty'] || $_SESSION['previous_theme'] !== $_SESSION['theme']) {
@@ -199,18 +198,6 @@ function init($dbh){
 
 $_SESSION['previous_difficulty'] = $_SESSION['difficulty'];
 $_SESSION['previous_theme'] = $_SESSION['theme'];
-=======
-        if(isset($_SESSION['difficulty'])){
-    if (!isset($_SESSION['previous_difficulty']) || !isset($_SESSION['previous_theme'])) {
-        $_SESSION['list_words'] = null;
-    } elseif ($_SESSION['previous_difficulty'] !== $_SESSION['difficulty'] || $_SESSION['previous_theme'] !== $_SESSION['theme']) {
-        $_SESSION['list_words'] = null;
-    }
-
-    $_SESSION['previous_difficulty'] = $_SESSION['difficulty'];
-    $_SESSION['previous_theme'] = $_SESSION['theme'];
-}
->>>>>>> 9aa20101e33a03784483e155291b931e81257ea5
     }
     if(!isset($_SESSION['list_words'])){
         $query = $dbh->prepare("SELECT word FROM words WHERE difficulty = ? AND theme = ?");

@@ -50,14 +50,7 @@
         
         // Voir pour les caractères spéciaux, pour les points, pour le message de fin, pour le début en révélant X lettres, garder l'historique de parties en insérant chaque parties dans la base de données...  
         if(isset($_SESSION['difficulty'])){
-<<<<<<< HEAD
-                      
-                        
-                       
-                        
-                        
-=======
->>>>>>> 9aa20101e33a03784483e155291b931e81257ea5
+
 
         init($dbh);
         

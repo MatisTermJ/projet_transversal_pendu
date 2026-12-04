@@ -1,4 +1,3 @@
-
 .game_choice{
     border: 2px solid rgb(109, 67, 188);
     color: rgb(227, 137, 26);
@@ -203,5 +202,3 @@ input::placeholder {
     color: #2F3E47;
     opacity: 0.5;
 }
-
-
