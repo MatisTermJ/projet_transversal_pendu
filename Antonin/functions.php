@@ -89,9 +89,9 @@ function game($games) {
              ?>
             <div class="difficulty" >
                 <form method="POST" name="diff">
-                    <button name="Easy" class="connect_btn"><img src="minecraft_peacful.jpg" alt="zelda" width=120px class="imgg"></button>
-                    <button name="Medium" class="connect_btn"><img src="minecraft_medium.jpg" alt="medium zelda" width=130px class="imgg"></button>
-                    <button name="Hard" class="connect_btn"><img src="minecraft_hard.jpg" alt="hard zelda" width=70px class="imgg"></button>
+                    <button name="Easy" class="connect_btn"><img src="facille_AKE.png" alt="zelda" width=130px class="imgg"></button>
+                    <button name="Medium" class="connect_btn"><img src="moyen_AKE.png" alt="medium zelda" width=130px class="imgg"></button>
+                    <button name="Hard" class="connect_btn"><img src="difficile_AKE.png" alt="hard zelda" width=130px class="imgg"></button>
                 </form>
             </div>
              <?php
@@ -189,11 +189,22 @@ function init($dbh){
     }else{
         $_SESSION['reveal_letter'] = null;
     }
-    if(!isset($_SESSION['list_words']) or count($_SESSION['list_words']) <= 0){
+    if(isset($_SESSION['difficulty'])){
+       if (!isset($_SESSION['previous_difficulty']) || !isset($_SESSION['previous_theme'])) {
+            $_SESSION['list_words'] = null;
+        } elseif ($_SESSION['previous_difficulty'] !== $_SESSION['difficulty'] || $_SESSION['previous_theme'] !== $_SESSION['theme']) {
+            $_SESSION['list_words'] = null;
+        }
+
+$_SESSION['previous_difficulty'] = $_SESSION['difficulty'];
+$_SESSION['previous_theme'] = $_SESSION['theme'];
+    }
+    if(!isset($_SESSION['list_words'])){
         $query = $dbh->prepare("SELECT word FROM words WHERE difficulty = ? AND theme = ?");
         $query->execute([$_SESSION['difficulty'], $_SESSION['theme']]);
         $_SESSION['list_words'] = $query->fetchAll(PDO::FETCH_COLUMN);
     }
+    
 }
 
 
@@ -264,7 +275,15 @@ function coeur(){
                         if(isset($_SESSION['theme']) && $_SESSION['theme'] == 'minecraft'){
                             for ($i=0; $i < $_SESSION['tries_remaining'] ; $i++) { 
                             ?>
-                            <img src="Mineraft_heart.png" alt="zelda coeur de l'infinie UwU" width=4%> 
+                            <img src="Mineraft_heart.png" alt="zelda coeur de l'infinie UwU" width=4%>
+                             
+                        <?php }}
+
+                        if(isset($_SESSION['theme']) && $_SESSION['theme'] == 'endfield'){
+                            for ($i=0; $i < $_SESSION['tries_remaining'] ; $i++) { 
+                            ?>
+                            <img src="hearth AKE.png" alt="endfield coeur de l'infinie UwU" width=4%>
+                             
                         <?php }}
 }
 
