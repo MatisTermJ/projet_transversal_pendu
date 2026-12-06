@@ -2,16 +2,10 @@
     border: 2px solid rgb(109, 67, 188);
     color: rgb(227, 137, 26);
 }
-.Title{
+.title{
     display: flex;
     justify-content: start;
     align-items: start;
-}
-.bouton_connection{
-    display: flex;
-    justify-content: end;
-    align-items: start;
-    flex-direction: row;
 }
 .img{
     display: flex;
@@ -58,25 +52,6 @@ main{
 }
 
 
-.difficulty{
-    display: flex;
-    background-color: rgba(60, 92, 235, 0.91);
-    align-items: center;
-    justify-content: center;
-    padding: 50px;
-    border-radius: 50px;
-}
-.theme_bouton{
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-   
-}
-.bouton_theme{
-    margin-right: 100px;
-}
-
 body{
     margin: 0;
     background: linear-gradient(45deg, rgb(86, 9, 68), rgb(117, 12, 12));
@@ -85,23 +60,25 @@ body{
     min-height: 100vh;
     background-repeat: no-repeat;
 }
-.connect_btn{
-    background: linear-gradient(45deg, rgb(216, 134, 11), rgb(76, 4, 109), rgb(24, 172, 209));
-    border: none;
-    padding: 6px;
-    border-radius: 50px;
-    transition: all 0.5s;
-    
+h1{
+    font-size: 50px;
 }
+<<<<<<< HEAD
 .connect_btn:hover{
     border-radius: 10px;
     border: 2px solid white;
     animation: btn_anim 2s linear infinite;
+=======
+h2{
+    font-size: 35px;
+    color: rgb(227, 137, 26);
+>>>>>>> 9ed16f0fec06626cc39e668caddcda8f9a0fa243
 }
 
 .imgg{
-    border-radius: 50px;
+    border-radius: 20px;
 }
+
 .game_btn{
     display: flex;
     flex-direction: row;
@@ -125,11 +102,6 @@ body{
 .game_text{
     font-weight: 600;
     color: white;
-}
-.btn_game{
-    display: flex;
-    flex-direction: column;
-    align-items: end;
 }
 .choice{
     display: flex;
@@ -198,6 +170,7 @@ input::placeholder {
     opacity: 0.5;
 }
 
+<<<<<<< HEAD
 .add_word{
     display: flex;
 flex-direction: column;
@@ -362,4 +335,131 @@ main.new_word{
     0%{box-shadow: 0px 0px 10px 2px white;}
     50%{box-shadow: 0px 0px 10px 6px  white;}
     100%{box-shadow: 0px 0px 10px 2px  white;}
+=======
+/*Boutons*/
+.theme-zelda{
+    --btn-clair: #CA010C;
+    --btn-fonce: #7D0609;
+}
+.theme-minecraft{
+    --btn-clair: #a8d878;
+    --btn-fonce: #4f8a3b;
+}
+.theme-endfield{
+    --btn-clair: #fffce6;
+    --btn-fonce: #FFE72E;
+}
+.difficulty-easy{
+    --dif-clair: #DBEFC8;
+    --dif-fonce: #67C787;
+}
+.difficulty-medium{
+    --dif-clair: #FBAB8E;
+    --dif-fonce: #F76631;
+}
+.difficulty-hard{
+    --dif-clair: #F79196;
+    --dif-fonce: #EE111C;
+}
+.connect_btn{
+    background: radial-gradient(circle, var(--btn-clair, #F6C4A3), var(--btn-fonce, #FF7F50));
+    border: none;
+    padding: 6px;
+    border-radius: 25px;
+    transition: all 0.5s;
+    margin: 10px;
+    
+}
+.connect_btn:hover{
+    border-radius: 25px;
+    border: 2px solid white;
+    animation: btn_anim 2s linear infinite;
+}
+.connect_btn a{
+    text-decoration: none;
+    color: #2F3E47;
+}
+@keyframes btn_anim {
+    0%, 100% {
+        box-shadow: 0 0 10px 2px rgb(147, 93, 26);
+    }
+    50% {
+        box-shadow: 0 0 24px 6px rgb(235, 167, 84);
+    }
+}
+.arrow_btn {
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+.btn_game{
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+}
+.buttons_connection{
+    display: flex;
+    justify-content: end;
+    align-items: start;
+    flex-direction: row;
+}
+
+.difficulties-container{
+    display: flex;
+    background: radial-gradient(circle, var(--btn-clair, #F6C4A3), var(--btn-fonce, #FF7F50));
+    align-items: center;
+    padding: 50px;
+    border-radius: 50px;
+    margin: 20px;
+}
+.difficulties-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 45px;
+    width: 100%;
+    align-items: left;
+}
+.difficulties-container .imgg {
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+    margin-left: 20px;
+}
+.difficulty {
+    border: none;
+    border-radius: 25px;
+    width: 100%;
+    box-sizing: border-box;
+    background: radial-gradient(circle, var(--dif-clair, #F6C4A3), var(--dif-fonce, #FF7F50));
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: left;
+}
+.difficulty h2{
+    color: #2F3E47;
+}
+
+
+
+
+.theme_bouton{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+   
+}
+.theme_bouton .connect_btn{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.bouton_theme{
+    margin-right: 100px;
+>>>>>>> 9ed16f0fec06626cc39e668caddcda8f9a0fa243
 }

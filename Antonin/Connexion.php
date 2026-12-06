@@ -41,7 +41,7 @@
     </header>
     <main>
         <button class="connect_btn">
-            <a href="index.php" >Retourner à la home page</a>
+            <a href="index.php" >Return to the principal page</a>
         </button>
         <div class="register">
             <form method="POST" align="center">
@@ -50,7 +50,7 @@
                 <input type="email" name="email" placeholder="Tanoxy@gmail.com" autocomplete="off"><br>
                 <label for="pseudo">Password : </label>
                 <input type="password" name="password" placeholder="Password" autocomplete="off"><br>
-                <input type="submit" name="envoie">
+                <input type="submit" name="envoie" value="Submit">
             </form>
         </div>
     </main>

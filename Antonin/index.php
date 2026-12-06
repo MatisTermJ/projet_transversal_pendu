@@ -30,26 +30,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Tyche</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header> 
         <div class="game_choice">
-            <div class="Title">
-                <h1> Bienvenue sur le site de jeu vidéo Tyché !</h1>
-            </div>
-            <div class="bouton_connection">
+            <h1>Welcome on the new gaming platform : Tyche !</h1>
+            
+            <div class="buttons_connection">
                 <?php if(!isset($_SESSION['pseudo'])){?>
                 <form method="POST">
-                    <button name="connect"  class="connect_btn">Se connecter</button>
-                    <button name="register" class="connect_btn">S'enregistrer</button>
+                    <button name="register" class="connect_btn">Sign Up</button>
+                    <button name="connect"  class="connect_btn">Sign In</button>
+                    
                 <?php }?>
                     
                 </form>
                 <?php if(isset($_SESSION['pseudo'])){?>
                 <form method="POST">
-                    <button name="deco"  class="connect_btn">Déconnexion</button>
+                    <button name="deco"  class="connect_btn">Sign Out</button>
                 </form>
                 <?php }?>
             
@@ -62,25 +62,24 @@
                         ?>
                         <div class="scoreTable">
                             <form method="POST">
-                                <button><a href="TableScore.php" class="connect_btn">Pendu score</a></button>
-                                <button class="connect_btn">Star wars score</button>
-                                <button class="connect_btn">Diddy score</button>
+                                <button><a href="TableScore.php" class="connect_btn">Hangman scoreboard</a></button>
+                                <button class="connect_btn">Star Wars scoreboard</button>
+                                <button class="connect_btn">Diddy scoreboard</button>
                             </form>
                         </div>
                         <?php
                         }
                         ?>                  
                     <form method="POST">
-                            <button name="scored" class="connect_btn">Voir les scores !</button>
+                            <button name="scored" class="connect_btn">Scoreboard</button>
                     </form>
             </div>        
 
         </div>       
     </header>
     <main>                  
-                <div class="Test_css">
-                    <?php echo "Bonjour " . htmlspecialchars($_SESSION['pseudo']) . "<br>";?>  
-                    <h2 class="title">Catalogue de jeu !</h2>
+                <div class="Title">
+                    <h2 class="title">Our game catalog !</h2>
                 </div>
                 
                 <div class="game">
@@ -113,7 +112,13 @@
                             
                         </form>
                         <form method="POST">
+<<<<<<< HEAD
                             <button name="bouton" class="arrow"><img src="fleche.png" alt="arrow"class="arrow"></button>  
+=======
+                            <button name="bouton" class="arrow_btn">
+                                <img src="Arrow.png" alt="Flèche" width=50%>
+                            </button>  
+>>>>>>> 9ed16f0fec06626cc39e668caddcda8f9a0fa243
                         </form>
                     
                 </div>  
@@ -123,6 +128,7 @@
             <?php
                     if ($user && $user['admin'] == 1) {         
                 ?>
+<<<<<<< HEAD
                 <div class="admin_things">
                     <div class="all_admin_things_for_this_page">
                         <div class="btn_for_admin">
@@ -158,6 +164,12 @@
                             </form>
                         </div>
                     <?php endif;?>
+=======
+                <div class="game_button">
+                    <form method="POST">
+                        <button class="connect_btn">Add a game</button>
+                    </form>
+>>>>>>> 9ed16f0fec06626cc39e668caddcda8f9a0fa243
                 </div>
                 <?php 
                 if(isset($_POST['new_game_confirm'])){
