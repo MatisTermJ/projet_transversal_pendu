@@ -70,44 +70,41 @@
         </div>       
     </header>
     <main>                  
-                <div class="Title">
-                    <h2 class="title">Our game catalog !</h2>
-                </div>
-                
-                <div class="game">
-                        <form method="POST">
-                            <button name="pendu" class="game_btn">
-                                    <div>
-                                        
-                                        <?php
-                                                foreach($games as $game){
-                                                        if($game['id_games'] == $_SESSION['id_games']){?>        
-                                                        <img class="image_games" src="<?= htmlspecialchars($game['image_link']) ?>" alt="<?= htmlspecialchars($game['name']) ?>">
-                                                         <?php
-                                                    }
-                                                }
-                                        ?>
-                                    </div>
-                                    <div class="choice">  
-                                        <span>
-                                            <?php
-                                                foreach($games as $game){
-                                                    if($game['id_games'] == $_SESSION['id_games']){
-                                                    echo htmlspecialchars($game['name']) . "<br>";          
-                                                    echo htmlspecialchars($game['description']);
-                                                    }
-                                                } 
-                                            ?>
-                                        </span>
-                                    </div> 
-                            </button>
-                            
-                        </form>
-                        <form method="POST">
-                            <button name="bouton" class="arrow"><img src="fleche.png" alt="arrow"class="arrow"></button>  
-                        </form>
-                    
-                </div>  
+        <div class="Title">
+            <h2 class="title">Our game catalog !</h2>
+        </div>
+        <div class="game">
+            <form method="POST">
+                <button name="pendu" class="game_btn">
+                    <div>
+                        <?php
+                            foreach($games as $game){
+                                if($game['id_games'] == $_SESSION['id_games']){?>        
+                                <img class="image_games" src="images/<?= htmlspecialchars($game['image_link']) ?>" alt="<?= htmlspecialchars($game['name']) ?>">
+                                    <?php
+                                }
+                            }
+                        ?>
+                    </div>
+                    <div class="choice">  
+                        <span>
+                            <?php
+                                foreach($games as $game){
+                                    if($game['id_games'] == $_SESSION['id_games']){
+                                        echo htmlspecialchars($game['name']) . "<br>";          
+                                        echo htmlspecialchars($game['description']);
+                                    }
+                                } 
+                            ?>
+                        </span>
+                    </div> 
+                </button>
+            </form>
+                <form method="POST">
+                    <button name="bouton" class="arrow"><img src="images/fleche.png" alt="arrow"class="arrow"></button>  
+                </form>
+            
+        </div>  
                   
     </main>
     <footer class="foter">

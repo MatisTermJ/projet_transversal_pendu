@@ -14,22 +14,22 @@ $show_form = $_SESSION['show_form_new_word'] ?? false;
     
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Theme selection</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
      <header>
         <form method="POST">
-             <button name="retour" class="connect_btn">Retour</button>
+             <button name="retour" class="connect_btn">Return</button>
         </form>
      </header>
      <main>
         <form method="POST">
            <br>
                 <div class="theme_bouton">
-                    <button name="Zelda" class="connect_btn theme-zelda"><img src="mojo.jpg" alt="mojo" width="180" class="imgg">Zelda Theme</button><br>
-                    <button name="Minecraft" class="connect_btn theme-minecraft"><img src="minecraft.jpg" alt="minecraft" width="180" class="imgg">Minecraft Theme</button><br>
-                    <button name="Endfield" class="connect_btn theme-endfield"><img src="endfield1.jpg" alt="endfield" width="180" class="imgg">Arknight : Endfield Theme</button><br>
+                    <button name="Zelda" class="connect_btn theme-zelda"><img src="images/mojo.jpg" alt="mojo" width="180" class="imgg">Zelda Theme</button><br>
+                    <button name="Minecraft" class="connect_btn theme-minecraft"><img src="images/minecraft.jpg" alt="minecraft" width="180" class="imgg">Minecraft Theme</button><br>
+                    <button name="Endfield" class="connect_btn theme-endfield"><img src="images/endfield1.jpg" alt="endfield" width="180" class="imgg">Arknight : Endfield Theme</button><br>
                 </div>
                 <br>
                 <div class="rule_bouton">
@@ -69,7 +69,7 @@ $show_form = $_SESSION['show_form_new_word'] ?? false;
                                     <option value="hard_new_word">difficile</option>
                                 </select>
                             
-                            <input type="text" placeholder="Mot a injecter" name="new_word" class="new_word_string">
+                            <input type="text" placeholder="Word right here" name="new_word" class="new_word_string">
                             <?php if ($word_error !== ''): ?>
                                 <p role="alert"><?= htmlspecialchars($word_error, ENT_QUOTES, 'UTF-8') ?></p>
                             <?php endif; ?>

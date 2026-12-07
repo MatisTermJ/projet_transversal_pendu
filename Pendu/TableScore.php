@@ -22,10 +22,10 @@ $scores = isset($_SESSION['difficulty'], $_SESSION['theme'])
     <main class="score-page__main">
         <form method="post" class="score-page__filter-form">
             <div class="score-page__controls">
-                <button name="retour" class="connect_btn score-page__button">Retour</button>
-                <button name="easy" class="connect_btn score-page__button score-page__button--easy">Facile</button>
-                <button name="medium" class="connect_btn score-page__button score-page__button--medium">Moyen</button>
-                <button name="hard" class="connect_btn score-page__button score-page__button--hard">Difficile</button>
+                <button name="retour" class="connect_btn score-page__button">Return</button>
+                <button name="easy" class="connect_btn score-page__button score-page__button--easy">Easy</button>
+                <button name="medium" class="connect_btn score-page__button score-page__button--medium">Medium</button>
+                <button name="hard" class="connect_btn score-page__button score-page__button--hard">Hard</button>
             </div>
           
         </form>
@@ -35,16 +35,16 @@ $scores = isset($_SESSION['difficulty'], $_SESSION['theme'])
             <div class="score-page__controls">
                 <button name="zelda" class="connect_btn theme-zelda score-page__button">Theme Zelda</button>
                 <button name="minecraft" class="connect_btn theme-minecraft score-page__button">Theme Minecraft</button>
-                <button name="endfield" class="connect_btn theme-endfield score-page__button">The Endfield</button>
+                <button name="endfield" class="connect_btn theme-endfield score-page__button">Theme Endfield</button>
             </div>
         </form>
 
         <?php if (isset($_SESSION['theme'])): ?>
-            <h2 class="score-page__title">Scores en <?= htmlspecialchars($_SESSION['difficulty']) ?></h2>
+            <h2 class="score-page__title"><?= htmlspecialchars(mb_convert_case($_SESSION['difficulty'], MB_CASE_TITLE, 'UTF-8')) ?></h2>
             <div class="score-page__table-wrap">
                 <table class="score-page__table">
                     <thead>
-                        <tr><th>Joueur</th><th>Points</th></tr>
+                        <tr><th>Player</th><th>Points</th></tr>
                     </thead>
                     <tbody>
                         <?php foreach ($scores as $s): ?>

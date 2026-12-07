@@ -3,20 +3,20 @@
   function theme(){
             if (isset($_POST['Zelda'])){
                 $_SESSION['theme'] = 'zelda';
-                header('Location: pendu_matis.php');
+                header('Location: pendu.php');
             }elseif(isset($_POST['Minecraft'])){
                 $_SESSION['theme'] = 'minecraft';
-                header('Location: pendu_matis.php');           
+                header('Location: pendu.php');           
             }elseif(isset($_POST['Endfield'])){
                 $_SESSION['theme'] = 'endfield';
-                header('Location: pendu_matis.php');    
+                header('Location: pendu.php');    
             }elseif(isset($_POST['retour'])){
                 header('Location: index.php');
             }
           }
     function connect(){
         if(isset($_POST['connect'])){
-        header('Location: Connexion.php');
+        header('Location: connexion.php');
     }
     }
     function choix_de_jeu($games) {
@@ -44,7 +44,7 @@ function game($games) {
 
     function register(){
         if(isset($_POST['register'])){
-        header('Location: Register.php');
+        header('Location: register.php');
     }
     }
     function deconnect(){
@@ -269,24 +269,24 @@ function export_bdd($dbh, $user_id, $word_id, $difficulty, $attemps, $victory, $
 
 function coeur(){
      if(isset($_SESSION['theme']) && $_SESSION['theme'] == 'zelda'){
-                            for ($i=0; $i < $_SESSION['tries_remaining'] ; $i++) { 
-                            ?>
-                            <img src="heart_zelda.png" alt="zelda coeur de l'infinie UwU" width=4%> 
-                        <?php }}
-                        
-                        if(isset($_SESSION['theme']) && $_SESSION['theme'] == 'minecraft'){
-                            for ($i=0; $i < $_SESSION['tries_remaining'] ; $i++) { 
-                            ?>
-                            <img src="Mineraft_heart.png" alt="zelda coeur de l'infinie UwU" width=4%>
-                             
-                        <?php }}
+        for ($i=0; $i < $_SESSION['tries_remaining'] ; $i++) { 
+        ?>
+            <img src="images/heart_zelda.png" alt="Zelda heart" width=4%> 
+        <?php }}
+        
+    if(isset($_SESSION['theme']) && $_SESSION['theme'] == 'minecraft'){
+        for ($i=0; $i < $_SESSION['tries_remaining'] ; $i++) { 
+        ?>
+        <img src="images/minecraft_heart.png" alt="Minecraft heart" width=4%>
+            
+    <?php }}
 
-                        if(isset($_SESSION['theme']) && $_SESSION['theme'] == 'endfield'){
-                            for ($i=0; $i < $_SESSION['tries_remaining'] ; $i++) { 
-                            ?>
-                            <img src="hearth AKE.png" alt="endfield coeur de l'infinie UwU" width=4%>
-                             
-                        <?php }}
+    if(isset($_SESSION['theme']) && $_SESSION['theme'] == 'endfield'){
+        for ($i=0; $i < $_SESSION['tries_remaining'] ; $i++) { 
+        ?>
+        <img src="images/AKE_heart.png" alt="Endfield" width=4%>
+            
+    <?php }}
 }
 
 function test_letter($word_decomposition){

@@ -1,5 +1,4 @@
 .game_choice{
-    border: 0.125rem solid rgb(109, 67, 188);
     color: rgb(227, 137, 26);
 }
 .title{
@@ -35,11 +34,9 @@
 .foter{
     display: flex;
     justify-content: end;
-    align-items: end;
-    border: 0.125rem solid blue;
+    align-items: end;;
 }
 main{
-    border: 0.125rem solid red;
     flex: 1;
 }
 .scoreTable{
