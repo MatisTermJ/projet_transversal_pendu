@@ -66,15 +66,15 @@ function game($games) {
             <div class="difficulties-container <?= "theme-" . $_SESSION['theme']?>" >
                 <form method="POST" name="diff">
                     <button name="Easy" class="difficulty difficulty-easy">
-                        <img src="<?= img_check("images/" . $_SESSION['theme'] . "_easy")?>" width=130px class="imgg">
+                        <img src="<?= img_check("images/" . $_SESSION['theme'] . "_easy")?>" width=18.125rem class="imgg">
                         <h2>Difficulty Easy</h2>
                     </button>
                     <button name="Medium" class="difficulty difficulty-medium">
-                        <img src="<?= img_check("images/" . $_SESSION['theme'] . "_medium")?>" width=130px class="imgg">
+                        <img src="<?= img_check("images/" . $_SESSION['theme'] . "_medium")?>" width=8.125rem class="imgg">
                         <h2>Difficulty Medium</h2>
                     </button>
                     <button name="Hard" class="difficulty difficulty-hard">
-                        <img src="<?= img_check("images/" . $_SESSION['theme'] . "_hard")?>" width=130px class="imgg">
+                        <img src="<?= img_check("images/" . $_SESSION['theme'] . "_hard")?>" width=8.125rem class="imgg">
                         <h2>Difficulty Hard</h2>
                     </button>
                 </form>
