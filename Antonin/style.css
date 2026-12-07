@@ -107,7 +107,7 @@ h4{
 }
 .game_text{
     font-weight: 600;
-    color: white;
+    color: #ff8300;
 }
 .choice{
     display: flex;
@@ -453,8 +453,6 @@ main.new_word{
     margin: 1.25rem;
 }
 
-
-
 .theme_bouton{
     display: flex;
     flex-direction: row;
@@ -471,6 +469,115 @@ main.new_word{
 .bouton_theme{
     margin-right: 6.25rem;
 }
+
+.score-page__main{
+    box-sizing: border-box;
+    width: min(calc(100% - 2rem), 64rem);
+    margin: clamp(1.5rem, 5vh, 4rem) auto;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    border: 0.125rem solid rgba(255, 255, 255, 0.25);
+    border-radius: 1.5rem;
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 0.625rem 1.875rem rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(0.5rem);
+}
+
+.score-page__filter-form{
+    margin: 0 0 1rem;
+}
+
+.score-page__controls{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.score-page__button{
+    min-height: 2.75rem;
+    padding: 0.75rem 1.25rem;
+    color: #2F3E47;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.score-page__button--easy{
+    --btn-clair: #DBEFC8;
+    --btn-fonce: #67C787;
+}
+
+.score-page__button--medium{
+    --btn-clair: #FBAB8E;
+    --btn-fonce: #F76631;
+}
+
+.score-page__button--hard{
+    --btn-clair: #F79196;
+    --btn-fonce: #EE111C;
+}
+
+.score-page__button.theme-zelda,
+.score-page__button--hard{
+    color: #FFFFFF;
+}
+
+.score-page__title{
+    margin: 1.5rem 0 1rem;
+    text-align: center;
+}
+
+.score-page__table-wrap{
+    overflow: hidden;
+    border: 0.063rem solid rgba(255, 255, 255, 0.45);
+    border-radius: 1rem;
+    box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.2);
+}
+
+.score-page__table{
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.score-page__table th,
+.score-page__table td{
+    padding: 0.875rem 1rem;
+    text-align: left;
+}
+
+.score-page__table thead{
+    background: linear-gradient(45deg, rgb(76, 4, 109), rgb(117, 12, 12));
+    color: white;
+}
+
+.score-page__table th:last-child,
+.score-page__table td:last-child{
+    width: 8rem;
+    text-align: right;
+}
+
+.score-page__table tbody td{
+    background: rgba(255, 252, 230, 0.94);
+    color: #2F3E47;
+    border-bottom: 0.063rem solid rgba(76, 4, 109, 0.15);
+}
+
+.score-page__table tbody tr:last-child td{
+    border-bottom: 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 @media (min-width: 1025px){
     .theme_bouton{
@@ -652,14 +759,28 @@ main.new_word{
         padding: 0.75rem;
         overflow-wrap: anywhere;
     }
+
+    .score-page__main{
+        width: calc(100% - 1.5rem);
+        max-width: 100%;
+        padding: 0.75rem;
+    }
+
+    .score-page__controls{
+        gap: 0.5rem;
+    }
+
+    .score-page__table{
+        max-width: 100%;
+        table-layout: fixed;
+    }
+
+    .score-page__table th,
+    .score-page__table td{
+        padding: 0.5rem;
+        overflow-wrap: anywhere;
+    }
 }
-
-
-
-
-
-
-
 
 @media (max-width: 500px){
     *,

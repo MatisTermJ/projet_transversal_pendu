@@ -150,7 +150,7 @@ function game($games) {
     }
 }
 
-function score_board($dbh, string $difficulty) {
+function score_board($dbh, string $difficulty, string $theme) {
     $query = $dbh->prepare("
         SELECT
             users.id AS user_id,
