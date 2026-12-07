@@ -98,7 +98,7 @@ function game($games) {
         }
     }
     function game_list(PDO $dbh){
-                        $query = $dbh->prepare("SELECT name, description, page_link, id_games FROM list_of_game");
+                        $query = $dbh->prepare("SELECT name, description, page_link, id_games, image_link FROM list_of_game");
                         $query->execute();
                         return $query->fetchAll(PDO::FETCH_ASSOC);
     }
@@ -166,6 +166,20 @@ function score_board($dbh, string $difficulty) {
         ORDER BY points DESC
     ");
     $query->execute([$difficulty, $theme]);
+    return $query->fetchAll(PDO::FETCH_ASSOC);
+}
+
+function new_word_board($dbh) {
+    $query = $dbh->prepare("
+        SELECT
+            id,
+            word_waiting,
+            theme_waiting,
+            difficulty_waiting
+        FROM words_in_waiting
+        ORDER BY id DESC
+    ");
+    $query->execute();
     return $query->fetchAll(PDO::FETCH_ASSOC);
 }
 

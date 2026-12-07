@@ -176,6 +176,167 @@ input::placeholder {
     opacity: 0.5;
 }
 
+.add_word{
+    display: flex;
+flex-direction: column;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.add_word select {
+  width: auto;
+  max-width: fit-content;
+}
+.table_for_new_word{
+    display: flex;
+    align-items: top;
+    justify-content: center;
+    background: radial-gradient(circle, rgb(137, 8, 137), rgb(93, 5, 93));
+    border-radius: 15%;
+    padding: 10px;
+    width: fit-content;
+    height: fit-content;
+    margin: 0;
+}
+main.new_word{
+    display: flex;
+    justify-content: center;
+    align-items: center; 
+    min-height: 90vh;
+}
+
+
+.validate_btn{
+    border-radius: 10px;
+    background-color: purple;
+}
+.validate_btn:hover{
+    animation: validate_btn_anim 2s linear infinite;
+}
+.reject_btn{
+    border-radius: 10px;
+    background-color: purple;
+}
+.reject_btn:hover{
+    animation: reject_btn_anim 2s linear infinite;
+}
+
+
+.arrow{
+    width: 30px;
+    height: 30px;  
+    background-color: transparent;  
+    border: none;
+}
+.arrow:hover{
+    width: 60px;
+    height: 60px;
+}
+.new_game_btn{
+    border-radius: 20px;
+    border: 2px solid white;
+    padding: 10px;
+    background-color: rgb(161, 26, 41);
+}
+.new_game_btn:hover{
+    animation: new_game_btn_animation 2s linear infinite;
+}
+.btn_for_admin{
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    border: 3px solid rgb(223, 196, 26);
+    border-radius: 5px;
+    gap: 800px;
+    margin: 0px 100px 0px 100px;
+    padding: 5px 50px 5px 50px;
+}
+.all_admin_things_for_this_page{
+    display: flex;
+    justify-content: center;
+    align-items: center;   
+}
+.admin_things{
+    display: flex;
+    flex-direction: column;
+}
+.admin_btn{
+    background: #c6a294;
+    border-radius: 20px;
+    display: flex;
+    margin:  10px 100px 5px 100px;
+    padding: 10px 0px 20px 0px;
+    align-items: center;
+    justify-content: center;
+}
+.name__page_link{
+    display: flex;
+    flex-direction: row;
+
+}
+.description_new_game{
+    
+    width: 600px;
+    height: 200px;
+}
+.btn_for_new_game{
+    display: flex;
+    justify-content: right;
+    align-items: right;
+}
+.image_games{
+    width: 200px;
+    height: 150px;
+    border-radius: 50px;
+    margin: 0px 10px 0px 0px;
+}
+.name__page_link input[type="text"]{
+    width: 300px;
+    margin: 0px 20px 0px 20px;
+}
+.close_btn{
+    border-radius: 50px;
+    justify-content: left;
+    align-items: left;
+    background-color: rgb(231, 27, 68);
+}
+.new_word_btn{
+    border: 3px solid white;
+    border-radius: 20px;
+    background: radial-gradient(circle, rgb(133, 28, 212), rgb(176, 24, 207));
+}
+.choose_for_new_word{
+    background-color: cyan;
+    border-radius: 20px;
+}
+.new_word_string{
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+    color: black;
+    font-size: large;
+    font-weight: bold;
+}
+.new_btn_word{
+    margin: 10px 10px 10px 0px;
+}
+
+/* Keyframes = animation*/
+@keyframes validate_btn_anim{
+    0%{box-shadow: 0px 0px 10px 0px green;}
+    50%{box-shadow: 0px 0px 10px 5px rgb(99, 216, 99);}
+    100%{box-shadow: 0px 0px 10px 0px green;}
+}
+@keyframes reject_btn_anim{
+    0%{box-shadow: 0px 0px 10px 0px rgb(113, 12, 5);}
+    50%{box-shadow: 0px 0px 10px 5px rgb(227, 61, 61);}
+    100%{box-shadow: 0px 0px 10px 0px rgb(140   , 36, 36);}
+}
+
+@keyframes new_game_btn_animation{
+    0%{box-shadow: 0px 0px 10px 2px white;}
+    50%{box-shadow: 0px 0px 10px 6px  white;}
+    100%{box-shadow: 0px 0px 10px 2px  white;}
+}
 /*Boutons*/
 .theme-zelda{
     --btn-clair: #CA010C;
@@ -243,7 +404,6 @@ input::placeholder {
     align-items: start;
     flex-direction: row;
 }
-
 .difficulties-container{
     display: flex;
     background: radial-gradient(circle, var(--btn-clair, #F6C4A3), var(--btn-fonce, #FF7F50));
@@ -283,7 +443,15 @@ input::placeholder {
 .difficulty h2{
     color: #2F3E47;
 }
-
+.game-container{
+    display: flex;
+    flex-direction: column;
+    background: radial-gradient(circle, var(--btn-clair, #F6C4A3), var(--btn-fonce, #FF7F50));
+    align-items: center;
+    padding: 3.125rem;
+    border-radius: 3.125rem;
+    margin: 1.25rem;
+}
 
 
 
