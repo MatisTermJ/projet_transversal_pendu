@@ -384,5 +384,233 @@ function affichage($word_decomposition, $dbh){
         echo "<br>Vous avez perdu !";
     }   
 }
+function new_game_btn_show(){
+    if(isset($_POST['new_game'])){
+        $_SESSION['show_form_new_game'] = true;
+    }elseif(isset($_POST['new_game_confirm'])){
+        $_SESSION['show_form_new_game'] = false;
+    }else{
+        $_SESSION['show_form_new_game'] = false;
+    }
+    return $_SESSION['show_form_new_game'] ?? false;
+    }
 
+function liste_of_game(PDO $dbh){
+    if(!empty($_POST['name_game']) AND !empty($_POST['description']) AND !empty($_POST['page_link']) AND !empty($_POST['image_link'])){
+                        $name_game = htmlspecialchars($_POST['name_game']);
+                        $description = htmlspecialchars($_POST['description']);
+                        $page_link = htmlspecialchars($_POST['page_link']);
+                        $image_link =  htmlspecialchars($_POST['image_link']);   
+
+                        $insert = $dbh->prepare('INSERT INTO list_of_game(name, description, page_link, image_link)VALUES(?, ?, ?, ?)');
+                        $insert->execute(array($name_game, $description, $page_link, $image_link));                
+    }
+}
+function difficulty(){
+    if(isset($_POST['Easy'])){
+            $_SESSION['difficulty'] = 'easy';
+        }elseif(isset($_POST['Medium'])){
+            $_SESSION['difficulty'] = 'medium';
+        }elseif(isset($_POST['Hard'])){
+            $_SESSION['difficulty'] = 'hard';
+        }
+        if(isset($_POST['retour'])){
+            unset($_SESSION['difficulty'], $_SESSION['word']);
+            header('Location: choix_theme_pendu.php');
+        }
+}
+function new_word(){
+    if(isset($_POST['new_word'])){
+            unset($_SESSION['difficulty'], $_SESSION['word']);
+        }  
+}
+function select_word(PDO $dbh){
+     try{
+        $query = $dbh->query("SELECT id, word, difficulty, theme FROM words");
+        $parties = $query->fetchAll(PDO::FETCH_ASSOC);
+    }catch (PDOException $e) {
+    die("Erreur lors de la récupération des données : " . $e->getMessage());
+    }
+}
+function validate_reject_btn(PDO $dbh){
+    if (isset($_POST['validate_id'])) {
+    $id = (int) $_POST['validate_id'];
+    $stmt = $dbh->prepare("SELECT word_waiting, theme_waiting, difficulty_waiting, points_waiting FROM words_in_waiting WHERE id = ?");
+    $stmt->execute([$id]);
+    $word = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    if ($word) {
+        $query = $dbh->prepare("INSERT INTO words (word, difficulty, theme, word_point) VALUES (?, ?, ?,?)");
+        $query->execute([
+            $word['word_waiting'],
+            $word['difficulty_waiting'],
+            $word['theme_waiting'],
+            $word['points_waiting']
+        ]);
+
+        $dbh->prepare("DELETE FROM words_in_waiting WHERE id = ?")->execute([$id]);
+    }
+}
+
+if (isset($_POST['reject_id'])) {
+    $id = (int) $_POST['reject_id'];
+    $dbh->prepare("DELETE FROM words_in_waiting WHERE id = ?")->execute([$id]);
+}
+}
+function form_for_new_word(){
+    if(isset($_POST['table_demand_visual'])){
+    header('Location:new_word_visual_table_for_admin.php');
+}
+if(isset($_POST['new_word_add'])){
+    $_SESSION['show_form_new_word'] = true;
+}elseif(isset($_POST['close_btn'])){
+    $_SESSION['show_form_new_word'] = false;
+}else{
+    $_SESSION['show_form_new_word'] = false;
+}
+}
+function add_new_word_btn(PDO $dbh){
+    $theme_for_new_word = $_POST['new_word_in_theme'] ?? '';
+                        $new_word_in_theme = '';
+                            switch ($theme_for_new_word){
+                                case "zelda_new_word":
+                                    $new_word_in_theme = "zelda";
+                                    break;
+                                case "minecraft_new_word":
+                                    $new_word_in_theme = "minecraft";
+                                    break;
+                                case "endfield_new_word":
+                                    $new_word_in_theme = "endfield";
+                                    break;
+                            }
+                        $difficulty_for_new_word = $_POST['new_word_in_difficulty'] ?? '';
+                        $new_word_in_difficulty = '';
+                            switch ($difficulty_for_new_word){
+                                case "easy_new_word":
+                                    $new_word_in_difficulty = "easy";
+                                    $points_for_new_word = "3";
+                                    break;
+                                case "medium_new_word":
+                                    $new_word_in_difficulty = "medium";
+                                    $points_for_new_word = "5";
+                                    break;
+                                case "hard_new_word":
+                                    $new_word_in_difficulty = "hard";
+                                    $points_for_new_word = "10";
+                                    break;
+                            }                      
+                            
+                    $new_word = trim($_POST['new_word'] ?? '');      
+                    if ($new_word_in_theme !== '' && $new_word_in_difficulty !== '' && $new_word !== '') {
+                         $existing_word = $dbh->prepare('SELECT 1 FROM words WHERE word = ? AND theme = ? LIMIT 1');
+                         $existing_word->execute([$new_word, $new_word_in_theme]);
+                         if ($existing_word->fetchColumn()) {
+                             $word_error = 'This word is already exists';
+                         } else {
+                             $insert = $dbh->prepare('INSERT INTO words_in_waiting(word_waiting, theme_waiting, difficulty_waiting, points_waiting)VALUES(?, ?, ?, ?)');
+                             $insert->execute(array($new_word, $new_word_in_theme, $new_word_in_difficulty, $points_for_new_word));
+                         }
+                    }
+}
+function connexion(PDO $dbh){
+    if(isset($_POST['envoie'])){
+        if(!empty($_POST['email']) AND !empty($_POST['password'])){
+            $email = htmlspecialchars($_POST['email']);
+           
+            // 1. On cherche l'utilisateur uniquement par son email
+            $recupUser = $dbh->prepare('SELECT * FROM users WHERE email = ?');
+            $recupUser->execute(array($email));
+
+            $user = $recupUser->fetch();
+
+            // 2. On vérifie le mot de passe avec password_verify
+            if($user && password_verify($_POST['password'], $user['password'])){
+                
+                // 3. On extrait le pseudo directement depuis les données trouvées en base ($user)
+                $_SESSION['pseudo'] = $user['pseudo']; 
+                $_SESSION['email'] = $email;
+                $_SESSION['id'] = (int) $user['id'];
+                
+                header('Location: index.php');
+            }else{
+                echo "screugneugneu";
+            }
+        }else{
+            echo "Vous n'avez pas remplie tout les champs.";
+        }
+    }
+}
+function register_page(PDO $dbh){
+    if(isset($_POST['envoie'])){
+    $pseudo = isset($_POST['pseudo']) ? trim($_POST['pseudo']) : '';
+    $email = isset($_POST['email']) ? trim($_POST['email']) : '';
+    $password = isset($_POST['password']) ? $_POST['password'] : '';
+
+    if($pseudo === '' || $email === '' || $password === ''){
+        $errors[] = "Vous n'avez pas tout renseigné.";
+    } else {
+        if(!filter_var($email, FILTER_VALIDATE_EMAIL) || !preg_match('/\.[a-z]{2,}$/i', $email)){
+            $errors[] = "Adresse email invalide.";
+        }
+
+        #RGPD MDP
+        if(preg_match('/^.{8,}$/us', $password) !== 1
+            || preg_match('/[A-Z]/', $password) !== 1
+            || preg_match('/[a-z]/', $password) !== 1
+            || preg_match('/[0-9]/', $password) !== 1
+            || preg_match('/[^a-zA-Z0-9]/', $password) !== 1){
+            $errors[] = "Le mot de passe doit contenir au moins 8 caractères, une majuscule, une minuscule, un chiffre et un caractère spécial.";
+        }
+        #----------------------------------------------------------------------------------------------------------------------
+
+
+        #anti doublon pseudo et email
+        if(empty($errors)){
+            $checkPseudo = $dbh->prepare('SELECT 1 FROM users WHERE pseudo = ? LIMIT 1');
+            $checkPseudo->execute(array($pseudo));
+            if($checkPseudo->fetchColumn()){
+                $errors[] = "Ce pseudo est déjà pris.";
+            }
+
+            $checkEmail = $dbh->prepare('SELECT 1 FROM users WHERE email = ? LIMIT 1');
+            $checkEmail->execute(array($email));
+            if($checkEmail->fetchColumn()){
+                $errors[] = "Cette adresse email est déjà utilisée.";
+            }
+        }
+        #----------------------------------------------------------------------------------------------------------------------
+
+        if(empty($errors)){
+            $mdp = password_hash($password, PASSWORD_DEFAULT);
+            $insert = $dbh->prepare('INSERT INTO users(pseudo, email, password) VALUES(?, ?, ?)');
+            $insert->execute(array($pseudo, $email, $mdp));
+
+            $_SESSION['pseudo'] = $pseudo;
+            $_SESSION['email'] = $email;
+            $_SESSION['password'] = $mdp;
+            $_SESSION['id'] = (int) $dbh->lastInsertId();
+
+            header('Location: index.php');
+            exit;
+        }
+    }
+}
+}
+function difficulty_theme_btn(){
+    if (isset($_POST['easy'])) {
+    $_SESSION['difficulty'] = 'easy';
+} elseif (isset($_POST['medium'])) {
+    $_SESSION['difficulty'] = 'medium';
+} elseif (isset($_POST['hard'])) {
+    $_SESSION['difficulty'] = 'hard';
+}
+
+if (isset($_POST['zelda'])) {
+    $_SESSION['theme'] = 'zelda';
+} elseif (isset($_POST['minecraft'])) {
+    $_SESSION['theme'] = 'minecraft';
+} elseif (isset($_POST['endfield'])) {
+    $_SESSION['theme'] = 'endfield';
+}
+}
 ?>

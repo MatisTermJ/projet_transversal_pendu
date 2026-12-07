@@ -1,29 +1,12 @@
 <?php
     require '../Antonin/config.php';
     require 'functions.php';
-    try{
-        $query = $dbh->query("SELECT id, word, difficulty, theme FROM words");
-        $parties = $query->fetchAll(PDO::FETCH_ASSOC);
-    }catch (PDOException $e) {
-    die("Erreur lors de la récupération des données : " . $e->getMessage());
-    }
-
-
-    //Bouton de choix de thèmes
-        if(isset($_POST['Easy'])){
-            $_SESSION['difficulty'] = 'easy';
-        }elseif(isset($_POST['Medium'])){
-            $_SESSION['difficulty'] = 'medium';
-        }elseif(isset($_POST['Hard'])){
-            $_SESSION['difficulty'] = 'hard';
-        }
-        if(isset($_POST['retour'])){
-            unset($_SESSION['difficulty'], $_SESSION['word']);
-            header('Location: choix_theme_pendu.php');
-        }
-        if(isset($_POST['new_word'])){
-            unset($_SESSION['difficulty'], $_SESSION['word']);
-        }                               
+   
+    difficulty();
+    new_word();
+    select_word($dbh);
+        
+                                     
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -44,10 +27,6 @@
         }?>
         
         <?php
-        // Voir pour les caractères spéciaux, pour les points, pour le message de fin, pour le début en révélant X lettres, garder l'historique de parties en insérant chaque parties dans la base de données...  
-
-        // Si la difficulté n'a pas été choisit alors on n'affiche pas le jeu 
-
         if(isset($_SESSION['difficulty'])){
             ?>
             <div class="game-container <?= "theme-" . $_SESSION['theme']?>" >

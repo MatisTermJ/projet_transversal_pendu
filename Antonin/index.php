@@ -12,17 +12,10 @@
         }
     game($games);
     choix_de_jeu($games);  
-    
+    $show_form = new_game_btn_show();
 
     
-                                 if(isset($_POST['new_game'])){
-                                    $_SESSION['show_form_new_game'] = true;
-                                }elseif(isset($_POST['new_game_confirm'])){
-                                    $_SESSION['show_form_new_game'] = false;
-                                }else{
-                                    $_SESSION['show_form_new_game'] = false;
-                                }
-                                $show_form = $_SESSION['show_form_new_game'] ?? false;
+                                
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -158,17 +151,7 @@
                     <?php endif;?>
                 </div>
                 <?php 
-                if(isset($_POST['new_game_confirm'])){
-                if(!empty($_POST['name_game']) AND !empty($_POST['description']) AND !empty($_POST['page_link']) AND !empty($_POST['image_link'])){
-                    $name_game = htmlspecialchars($_POST['name_game']);
-                    $description = htmlspecialchars($_POST['description']);
-                    $page_link = htmlspecialchars($_POST['page_link']);
-                    $image_link =  htmlspecialchars($_POST['image_link']);   
-
-                    $insert = $dbh->prepare('INSERT INTO list_of_game(name, description, page_link, image_link)VALUES(?, ?, ?, ?)');
-                    $insert->execute(array($name_game, $description, $page_link, $image_link));                
-               }
-               }
+                liste_of_game($dbh);
                ?>
             <?php }?>
             <?php }?>

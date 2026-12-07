@@ -4,18 +4,7 @@ require "functions.php";
 theme(); 
 $user = hello_user(  $dbh);
 $word_error = '';
-
-if(isset($_POST['table_demand_visual'])){
-    header('Location:new_word_visual_table_for_admin.php');
-}
-
-if(isset($_POST['new_word_add'])){
-    $_SESSION['show_form_new_word'] = true;
-}elseif(isset($_POST['close_btn'])){
-    $_SESSION['show_form_new_word'] = false;
-}else{
-    $_SESSION['show_form_new_word'] = false;
-}
+form_for_new_word();
 $show_form = $_SESSION['show_form_new_word'] ?? false;
 ?>
 
@@ -56,50 +45,10 @@ $show_form = $_SESSION['show_form_new_word'] ?? false;
                 <div class="new_word_btn">
                 <?php 
                     if(isset($_POST['new_word_send'])){
-                   //bouton ajouter un mot
-                        $theme_for_new_word = $_POST['new_word_in_theme'] ?? '';
-                        $new_word_in_theme = '';
-                            switch ($theme_for_new_word){
-                                case "zelda_new_word":
-                                    $new_word_in_theme = "zelda";
-                                    break;
-                                case "minecraft_new_word":
-                                    $new_word_in_theme = "minecraft";
-                                    break;
-                                case "endfield_new_word":
-                                    $new_word_in_theme = "endfield";
-                                    break;
-                            }
-                        $difficulty_for_new_word = $_POST['new_word_in_difficulty'] ?? '';
-                        $new_word_in_difficulty = '';
-                            switch ($difficulty_for_new_word){
-                                case "easy_new_word":
-                                    $new_word_in_difficulty = "easy";
-                                    $points_for_new_word = "3";
-                                    break;
-                                case "medium_new_word":
-                                    $new_word_in_difficulty = "medium";
-                                    $points_for_new_word = "5";
-                                    break;
-                                case "hard_new_word":
-                                    $new_word_in_difficulty = "hard";
-                                    $points_for_new_word = "10";
-                                    break;
-                            }                      
-                            
-                    $new_word = trim($_POST['new_word'] ?? '');      
-                    if ($new_word_in_theme !== '' && $new_word_in_difficulty !== '' && $new_word !== '') {
-                         $existing_word = $dbh->prepare('SELECT 1 FROM words WHERE word = ? AND theme = ? LIMIT 1');
-                         $existing_word->execute([$new_word, $new_word_in_theme]);
-                         if ($existing_word->fetchColumn()) {
-                             $word_error = 'This word is already exists';
-                         } else {
-                             $insert = $dbh->prepare('INSERT INTO words_in_waiting(word_waiting, theme_waiting, difficulty_waiting, points_waiting)VALUES(?, ?, ?, ?)');
-                             $insert->execute(array($new_word, $new_word_in_theme, $new_word_in_difficulty, $points_for_new_word));
-                         }
+                  
+                        add_new_word_btn($dbh);
                     }
-                    }
-                    //fin ajout de mot
+                    
 
                     if($show_form){
                     ?>

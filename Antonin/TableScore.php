@@ -2,27 +2,13 @@
 require 'config.php';
 require 'functions.php';
 theme();
-
-if (isset($_POST['easy'])) {
-    $_SESSION['difficulty'] = 'easy';
-} elseif (isset($_POST['medium'])) {
-    $_SESSION['difficulty'] = 'medium';
-} elseif (isset($_POST['hard'])) {
-    $_SESSION['difficulty'] = 'hard';
-}
-
-if (isset($_POST['zelda'])) {
-    $_SESSION['theme'] = 'zelda';
-} elseif (isset($_POST['minecraft'])) {
-    $_SESSION['theme'] = 'minecraft';
-} elseif (isset($_POST['endfield'])) {
-    $_SESSION['theme'] = 'endfield';
-}
-
+difficulty_theme_btn();
 // on charge les scores APRÈS avoir lu la difficulté cliquée
 $scores = isset($_SESSION['difficulty'], $_SESSION['theme'])
     ? score_board($dbh, $_SESSION['difficulty'], $_SESSION['theme'])
     : [];
+
+
 ?>
 <!DOCTYPE html>
 <html lang="fr">
