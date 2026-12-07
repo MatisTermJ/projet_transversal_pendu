@@ -198,8 +198,8 @@ function init($dbh){
             $_SESSION['list_words'] = null;
         }
 
-$_SESSION['previous_difficulty'] = $_SESSION['difficulty'];
-$_SESSION['previous_theme'] = $_SESSION['theme'];
+        $_SESSION['previous_difficulty'] = $_SESSION['difficulty'];
+        $_SESSION['previous_theme'] = $_SESSION['theme'];
     }
     if(!isset($_SESSION['list_words'])){
         $query = $dbh->prepare("SELECT word FROM words WHERE difficulty = ? AND theme = ?");

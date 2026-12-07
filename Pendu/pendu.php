@@ -1,5 +1,5 @@
 <?php
-    require '../Antonin/config.php';
+    require 'config.php';
     require 'functions.php';
    
     difficulty();
