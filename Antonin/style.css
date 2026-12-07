@@ -270,7 +270,15 @@ input::placeholder {
 .difficulty h2{
     color: #2F3E47;
 }
-
+.game-container{
+    display: flex;
+    flex-direction: column;
+    background: radial-gradient(circle, var(--btn-clair, #F6C4A3), var(--btn-fonce, #FF7F50));
+    align-items: center;
+    padding: 3.125rem;
+    border-radius: 3.125rem;
+    margin: 1.25rem;
+}
 
 
 
