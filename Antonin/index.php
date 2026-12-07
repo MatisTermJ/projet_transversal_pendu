@@ -1,19 +1,21 @@
 <?php
     require 'config.php';   
     require 'functions.php';
-    connect();
-    register();
-    deconnect();
+    connect_btn();
+    register_btn();
+    deconnect_btn();
     $games = game_list($dbh);
     $user = hello_user(  $dbh);
 
-        if (!isset($_SESSION['id_games']) || $_SESSION['id_games'] < 1 || $_SESSION['id_games'] > count($games)) {
-            $_SESSION['id_games'] = 1;
-        }
+        
     game($games);
     choix_de_jeu($games);  
     $show_form = new_game_btn_show();
 
+
+    if (!isset($_SESSION['id_games']) || $_SESSION['id_games'] < 1 || $_SESSION['id_games'] > count($games)) {
+            $_SESSION['id_games'] = 1;
+        }
     
                                 
 ?>
