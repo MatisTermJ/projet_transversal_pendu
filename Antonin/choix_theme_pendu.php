@@ -25,9 +25,9 @@ theme();
         <form method="POST">
            <br>
                 <div class="theme_bouton">
-                    <button name="Zelda" class="connect_btn theme-zelda"><img src="mojo.jpg" alt="mojo" width=6.25rem class="imgg">Zelda Theme</button><br>
-                    <button name="Minecraft" class="connect_btn theme-minecraft"><img src="minecraft.jpg" alt="minecraft" width=6.25rem class="imgg">Minecraft Theme</button><br>
-                    <button name="Endfield" class="connect_btn theme-endfield"><img src="endfield1.jpg" alt="endfield" width=6.25rem class="imgg">Arknight : Endfield Theme</button><br>
+                    <button name="Zelda" class="connect_btn theme-zelda"><img src="mojo.jpg" alt="mojo" width="180" class="imgg">Zelda Theme</button><br>
+                    <button name="Minecraft" class="connect_btn theme-minecraft"><img src="minecraft.jpg" alt="minecraft" width="180" class="imgg">Minecraft Theme</button><br>
+                    <button name="Endfield" class="connect_btn theme-endfield"><img src="endfield1.jpg" alt="endfield" width="180" class="imgg">Arknight : Endfield Theme</button><br>
                 </div>
                 <br>
                 <div class="rule_bouton">

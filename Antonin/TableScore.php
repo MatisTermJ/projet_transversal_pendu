@@ -28,6 +28,33 @@ $scores = isset($_SESSION['difficulty']) ? score_board($dbh, $_SESSION['difficul
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Scores</title>
+    <style>
+        @media (max-width: 1024px){
+            main{
+                max-width: 100%;
+                padding: 0.75rem;
+            }
+
+            main > form > div{
+                display: flex;
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+
+            table{
+                width: 100%;
+                max-width: 100%;
+                table-layout: fixed;
+                border-collapse: collapse;
+            }
+
+            th,
+            td{
+                padding: 0.5rem;
+                overflow-wrap: anywhere;
+            }
+        }
+    </style>
 </head>
 <body>
     <main>
