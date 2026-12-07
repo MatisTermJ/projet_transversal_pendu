@@ -97,6 +97,14 @@ h4{
     cursor: url("souris_2_AKE_32.png") 0 0, pointer;
 }
 
+.connect_btn.theme-minecraft{
+    cursor: url("souris_minecraft_32.png") 0 0, pointer;
+}
+
+.connect_btn.theme-zelda{
+    cursor: url("souris_zelda_32.png") 0 0, pointer;
+}
+
 .game_btn:hover{
     border-radius: 0.625rem;
     border: 0.125rem solid rgb(209, 81, 81);
@@ -518,7 +526,7 @@ main.new_word{
 
 .score-page__button.theme-zelda,
 .score-page__button--hard{
-    color: #FFFFFF;
+    color: #3d3d3d;
 }
 
 .score-page__title{
