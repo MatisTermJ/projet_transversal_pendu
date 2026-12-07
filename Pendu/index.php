@@ -24,13 +24,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tyche</title>
+    <title>Tyché</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header> 
         <div class="game_choice">
-            <h1>Welcome on the new gaming platform : Tyche !</h1>
+            <h1>Welcome on the new gaming platform : Tyché !</h1>
             
             <div class="buttons_connection">
                 <?php if(!isset($_SESSION['pseudo'])){?>
@@ -72,44 +72,41 @@
         </div>       
     </header>
     <main>                  
-                <div class="Title">
-                    <h2 class="title">Our game catalog !</h2>
-                </div>
-                
-                <div class="game">
-                        <form method="POST">
-                            <button name="pendu" class="game_btn">
-                                    <div>
-                                        
-                                        <?php
-                                                foreach($games as $game){
-                                                        if($game['id_games'] == $_SESSION['id_games']){?>        
-                                                        <img class="image_games" src="<?= htmlspecialchars($game['image_link']) ?>" alt="<?= htmlspecialchars($game['name']) ?>">
-                                                         <?php
-                                                    }
-                                                }
-                                        ?>
-                                    </div>
-                                    <div class="choice">  
-                                        <span>
-                                            <?php
-                                                foreach($games as $game){
-                                                    if($game['id_games'] == $_SESSION['id_games']){
-                                                    echo htmlspecialchars($game['name']) . "<br>";          
-                                                    echo htmlspecialchars($game['description']);
-                                                    }
-                                                } 
-                                            ?>
-                                        </span>
-                                    </div> 
-                            </button>
-                            
-                        </form>
-                        <form method="POST">
-                            <button name="bouton" class="arrow"><img src="fleche.png" alt="arrow"class="arrow"></button>  
-                        </form>
-                    
-                </div>  
+        <div class="Title">
+            <h2 class="title">Our game catalog !</h2>
+        </div>
+        <div class="game">
+            <form method="POST">
+                <button name="pendu" class="game_btn">
+                    <div>
+                        <?php
+                            foreach($games as $game){
+                                if($game['id_games'] == $_SESSION['id_games']){?>        
+                                <img class="image_games" src="images/<?= htmlspecialchars($game['image_link']) ?>" alt="<?= htmlspecialchars($game['name']) ?>">
+                                    <?php
+                                }
+                            }
+                        ?>
+                    </div>
+                    <div class="choice">  
+                        <span>
+                            <?php
+                                foreach($games as $game){
+                                    if($game['id_games'] == $_SESSION['id_games']){
+                                        echo htmlspecialchars($game['name']) . "<br>";          
+                                        echo htmlspecialchars($game['description']);
+                                    }
+                                } 
+                            ?>
+                        </span>
+                    </div> 
+                </button>
+            </form>
+                <form method="POST">
+                    <button name="bouton" class="arrow"><img src="images/fleche.png" alt="arrow"class="arrow"></button>  
+                </form>
+            
+        </div>  
                   
     </main>
     <footer class="foter">
@@ -124,7 +121,7 @@
                             </div>
                             <div>
                                 <form method="POST">
-                                    <button class="new_game_btn" name="new_game">Ajouter un jeu !</button>
+                                    <button class="new_game_btn" name="new_game">Add a game !</button>
                                 </form>
                             </div>
                         </div>
@@ -146,7 +143,7 @@
                                 <input class="description_new_game" type="text" name="description" placeholder="Description du jeu" autocomplete="off"></br>
                                 </div>
                                 <div class="btn_for_new_game">
-                                <button name="new_game_confirm" class="new_game_btn"> Confirmer le nouveau jeu !</button> 
+                                <button name="new_game_confirm" class="new_game_btn"> Confirm the new game !</button> 
                                 </div>           
                             </form>
                         </div>

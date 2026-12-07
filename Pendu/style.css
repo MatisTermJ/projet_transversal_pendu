@@ -1,5 +1,4 @@
 .game_choice{
-    border: 0.125rem solid rgb(109, 67, 188);
     color: rgb(227, 137, 26);
 }
 .title{
@@ -35,11 +34,9 @@
 .foter{
     display: flex;
     justify-content: end;
-    align-items: end;
-    border: 0.125rem solid blue;
+    align-items: end;;
 }
 main{
-    border: 0.125rem solid red;
     flex: 1;
 }
 .scoreTable{
@@ -71,10 +68,6 @@ h4{
         font-size: clamp(1.25rem, 3vw, 1.75rem);
 }
 
-.letter_black{
-    border-radius: 0.7rem 0.7rem 0.7rem 0.7rem;
-    color: #ff8300;
-}
 
 .imgg{
     border-radius: 1.25rem;
@@ -138,9 +131,16 @@ h4{
     border-radius: 0.7rem 0.7rem 0.7rem 0.7rem;
     color: #801717;
 }
+.letter_black{
+    background-color: #B9C7D0;
+    border: 0.063rem solid #2F3E47;
+    border-radius: 0.7rem 0.7rem 0.7rem 0.7rem;
+    color: #2F3E47;
+}
 
 .letter_green,
-.letter_red {
+.letter_red,
+.letter_black {
     display: inline-flex;
     width: fit-content;
     padding: 0.25rem 0.5rem;
@@ -460,6 +460,44 @@ main.new_word{
     border-radius: 3.125rem;
     margin: 1.25rem;
 }
+.game-container button{
+    background: radial-gradient(circle,#F6C4A3,#FF7F50);
+}
+.mot-pendu{
+    color: black;
+    font-weight: bold;
+    font-size: 2rem;
+}
+.input-button {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.input-button input,
+.input-button .connect_btn {
+    margin: 0.5rem;
+}
+.game-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.game-actions .connect_btn {
+    margin: 0.625rem;
+}
+.game-result{
+    font-size: 2rem;
+    font-weight: bold;
+    color: black;
+}
+.game-container .hearts {
+    width: 100%;
+    text-align: left;
+}
+
+
 .theme_bouton{
     display: flex;
     flex-direction: row;

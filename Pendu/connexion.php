@@ -1,5 +1,4 @@
 <?php
-
     require 'config.php';
     require 'functions.php';
     connexion($dbh);
@@ -10,7 +9,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" href="style.css">
-    <title>tchitcho</title>
+    <title>Register page</title>
 </head>
 <body >
     <header>

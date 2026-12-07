@@ -12,7 +12,7 @@ $new_word = new_word_board($dbh);
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Add a word</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -23,7 +23,7 @@ $new_word = new_word_board($dbh);
     
     <table class="table_for_new_word">
         <tr>
-        <th colspan="5"> Mots a valider !</th>
+        <th colspan="5"> Word to verify</th>
         </tr>
         <tr>
         <th>The word :</th>

@@ -80,17 +80,18 @@ return $_SESSION['show_form_new_game'] ?? false;
   function theme(){
             if (isset($_POST['Zelda'])){
                 $_SESSION['theme'] = 'zelda';
-                header('Location: pendu_matis.php');
+                header('Location: pendu.php');
             }elseif(isset($_POST['Minecraft'])){
                 $_SESSION['theme'] = 'minecraft';
-                header('Location: pendu_matis.php');           
+                header('Location: pendu.php');           
             }elseif(isset($_POST['Endfield'])){
                 $_SESSION['theme'] = 'endfield';
-                header('Location: pendu_matis.php');    
+                header('Location: pendu.php');    
             }elseif(isset($_POST['retour'])){
                 header('Location: index.php');
             }
           }
+<<<<<<< HEAD:Antonin/functions.php
     
     
 
@@ -99,6 +100,54 @@ return $_SESSION['show_form_new_game'] ?? false;
 
     
    
+=======
+    function connect(){
+        if(isset($_POST['connect'])){
+        header('Location: connexion.php');
+    }
+    }
+    function choix_de_jeu($games) {
+    if (!empty($games)) {
+        if (!isset($_SESSION['id_games'])) {
+            $_SESSION['id_games'] = (int) $games[0]['id_games'];
+        }
+        if (isset($_POST['bouton'])) {
+            $_SESSION['id_games'] = ($_SESSION['id_games'] % count($games)) + 1;
+        }
+    }
+}
+
+function game($games) {
+    if (isset($_POST['pendu']) && isset($_SESSION['id_games'])) {
+        foreach ($games as $game) {
+            if ($game['id_games'] == $_SESSION['id_games']) {
+                header('Location: ' . $game['page_link']);
+                exit;
+            }
+        }
+    }
+}
+    
+
+    function register(){
+        if(isset($_POST['register'])){
+        header('Location: register.php');
+    }
+    }
+    function deconnect(){
+       if(isset($_POST['deco'])){
+        unset($_SESSION['pseudo']);
+    }
+    }
+    function hello_user($dbh){
+        if (!isset($_SESSION['pseudo'])) {
+        return false;
+    }
+        $query = $dbh->prepare("SELECT admin FROM users WHERE pseudo = ?");
+        $query->execute([$_SESSION['pseudo']]);
+        return $query->fetch();
+    }
+>>>>>>> 7bdc5d6634fef72d4086c7f355bd9f35d986f865:Pendu/functions.php
     function difficulty_img(){
         if(isset($_SESSION['theme'])){
             ?>
@@ -233,8 +282,8 @@ function init($dbh){
             $_SESSION['list_words'] = null;
         }
 
-$_SESSION['previous_difficulty'] = $_SESSION['difficulty'];
-$_SESSION['previous_theme'] = $_SESSION['theme'];
+        $_SESSION['previous_difficulty'] = $_SESSION['difficulty'];
+        $_SESSION['previous_theme'] = $_SESSION['theme'];
     }
     if(!isset($_SESSION['list_words'])){
         $query = $dbh->prepare("SELECT word FROM words WHERE difficulty = ? AND theme = ?");
@@ -304,24 +353,24 @@ function export_bdd($dbh, $user_id, $word_id, $difficulty, $attemps, $victory, $
 
 function coeur(){
      if(isset($_SESSION['theme']) && $_SESSION['theme'] == 'zelda'){
-                            for ($i=0; $i < $_SESSION['tries_remaining'] ; $i++) { 
-                            ?>
-                            <img src="heart_zelda.png" alt="zelda coeur de l'infinie UwU" width=4%> 
-                        <?php }}
-                        
-                        if(isset($_SESSION['theme']) && $_SESSION['theme'] == 'minecraft'){
-                            for ($i=0; $i < $_SESSION['tries_remaining'] ; $i++) { 
-                            ?>
-                            <img src="Mineraft_heart.png" alt="zelda coeur de l'infinie UwU" width=4%>
-                             
-                        <?php }}
+        for ($i=0; $i < $_SESSION['tries_remaining'] ; $i++) { 
+        ?>
+            <img src="images/heart_zelda.png" alt="Zelda heart" width=4%> 
+        <?php }}
+        
+    if(isset($_SESSION['theme']) && $_SESSION['theme'] == 'minecraft'){
+        for ($i=0; $i < $_SESSION['tries_remaining'] ; $i++) { 
+        ?>
+        <img src="images/minecraft_heart.png" alt="Minecraft heart" width=4%>
+            
+    <?php }}
 
-                        if(isset($_SESSION['theme']) && $_SESSION['theme'] == 'endfield'){
-                            for ($i=0; $i < $_SESSION['tries_remaining'] ; $i++) { 
-                            ?>
-                            <img src="hearth AKE.png" alt="endfield coeur de l'infinie UwU" width=4%>
-                             
-                        <?php }}
+    if(isset($_SESSION['theme']) && $_SESSION['theme'] == 'endfield'){
+        for ($i=0; $i < $_SESSION['tries_remaining'] ; $i++) { 
+        ?>
+        <img src="images/AKE_heart.png" alt="Endfield" width=4%>
+            
+    <?php }}
 }
 
 function test_letter($word_decomposition){
@@ -376,26 +425,27 @@ function affichage($word_decomposition, $dbh){
             $word_found[] = '_';
         }
     }?>
-    <div>
+    <div class="hearts">
     <?php
     coeur();
     echo "<br>";
     ?>
     </div>
-    <div>
+    <div class="mot-pendu">
     <?php
     echo implode(' ', $word_found) . '<br>'; // Affichage du mot
     ?>
     </div>
     <div>
     <?php
+    echo '<br>';
     foreach($_SESSION['alphabet'] as $letter => $couleur){
         echo '<span class="letter_' . ($couleur ?? 'black') . '">' . htmlspecialchars($letter, ENT_QUOTES, 'UTF-8') . ' </span>';
     }?>
     </div>
     <div>
     <?php
-    echo '<h4> Essais : </h4>';
+    echo '<h4> Tries : </h4>';
     foreach($_SESSION['tries'] as $letter => $couleur){
         echo '<span class="letter_' . ($couleur ?? 'black') . '">' . htmlspecialchars($letter, ENT_QUOTES, 'UTF-8') . ' </span>';
     }?>
@@ -406,6 +456,7 @@ function affichage($word_decomposition, $dbh){
         echo '<h3 class="game_text">' . $_SESSION['word'];
     }?>
     </div>
+    <div class="game-result">
     <?php
     
     end_game($_SESSION['tries_remaining']);
@@ -414,10 +465,13 @@ function affichage($word_decomposition, $dbh){
     }
     
     if (!in_array('_', $word_found, true)) {
-        echo "<br>Bravo, tu as trouvé le mot !";
+        echo "<br>Congrats, you found the word !";
     }elseif ($_SESSION['tries_remaining'] == 0){ // Si on a plus de vie on perd la partie    
-        echo "<br>Vous avez perdu !";
-    }   
+        echo "<br>You lose !";
+    }
+    ?>
+    </div>
+    <?php
 }
 
 
