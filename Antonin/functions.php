@@ -150,7 +150,7 @@ function game($games) {
     }
 }
 
-function score_board($dbh, string $difficulty) {
+function score_board($dbh, string $difficulty, string $theme) {
     $query = $dbh->prepare("
         SELECT
             users.id AS user_id,
@@ -347,26 +347,27 @@ function affichage($word_decomposition, $dbh){
             $word_found[] = '_';
         }
     }?>
-    <div>
+    <div class="hearts">
     <?php
     coeur();
     echo "<br>";
     ?>
     </div>
-    <div>
+    <div class="mot-pendu">
     <?php
     echo implode(' ', $word_found) . '<br>'; // Affichage du mot
     ?>
     </div>
     <div>
     <?php
+    echo '<br>';
     foreach($_SESSION['alphabet'] as $letter => $couleur){
         echo '<span class="letter_' . ($couleur ?? 'black') . '">' . htmlspecialchars($letter, ENT_QUOTES, 'UTF-8') . ' </span>';
     }?>
     </div>
     <div>
     <?php
-    echo '<h4> Essais : </h4>';
+    echo '<h4> Tries : </h4>';
     foreach($_SESSION['tries'] as $letter => $couleur){
         echo '<span class="letter_' . ($couleur ?? 'black') . '">' . htmlspecialchars($letter, ENT_QUOTES, 'UTF-8') . ' </span>';
     }?>
@@ -377,6 +378,7 @@ function affichage($word_decomposition, $dbh){
         echo '<h3 class="game_text">' . $_SESSION['word'];
     }?>
     </div>
+    <div class="game-result">
     <?php
     
     end_game($_SESSION['tries_remaining']);
@@ -385,10 +387,13 @@ function affichage($word_decomposition, $dbh){
     }
     
     if (!in_array('_', $word_found, true)) {
-        echo "<br>Bravo, tu as trouvé le mot !";
+        echo "<br>Congrats, you found the word !";
     }elseif ($_SESSION['tries_remaining'] == 0){ // Si on a plus de vie on perd la partie    
-        echo "<br>Vous avez perdu !";
-    }   
+        echo "<br>You lose !";
+    }
+    ?>
+    </div>
+    <?php
 }
 
 ?>

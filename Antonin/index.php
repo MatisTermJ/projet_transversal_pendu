@@ -12,30 +12,30 @@
         }
     game($games);
     choix_de_jeu($games);  
-    
 
-    
-                                 if(isset($_POST['new_game'])){
-                                    $_SESSION['show_form_new_game'] = true;
-                                }elseif(isset($_POST['new_game_confirm'])){
-                                    $_SESSION['show_form_new_game'] = false;
-                                }else{
-                                    $_SESSION['show_form_new_game'] = false;
-                                }
-                                $show_form = $_SESSION['show_form_new_game'] ?? false;
+
+
+        if(isset($_POST['new_game'])){
+        $_SESSION['show_form_new_game'] = true;
+    }elseif(isset($_POST['new_game_confirm'])){
+        $_SESSION['show_form_new_game'] = false;
+    }else{
+        $_SESSION['show_form_new_game'] = false;
+    }
+    $show_form = $_SESSION['show_form_new_game'] ?? false;
 ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Tyche</title>
+    <title>Tyché</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <header> 
         <div class="game_choice">
-            <h1>Welcome on the new gaming platform : Tyche !</h1>
+            <h1>Welcome on the new gaming platform : Tyché !</h1>
             
             <div class="buttons_connection">
                 <?php if(!isset($_SESSION['pseudo'])){?>
@@ -129,7 +129,7 @@
                             </div>
                             <div>
                                 <form method="POST">
-                                    <button class="new_game_btn" name="new_game">Ajouter un jeu !</button>
+                                    <button class="new_game_btn" name="new_game">Add a game !</button>
                                 </form>
                             </div>
                         </div>
@@ -151,7 +151,7 @@
                                 <input class="description_new_game" type="text" name="description" placeholder="Description du jeu" autocomplete="off"></br>
                                 </div>
                                 <div class="btn_for_new_game">
-                                <button name="new_game_confirm" class="new_game_btn"> Confirmer le nouveau jeu !</button> 
+                                <button name="new_game_confirm" class="new_game_btn"> Confirm the new game !</button> 
                                 </div>           
                             </form>
                         </div>

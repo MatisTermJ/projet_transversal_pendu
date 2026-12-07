@@ -33,12 +33,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <title>Jeu du pendu</title>
+    <title>Hangman</title>
 </head>
 <body>
     <main>
         <form method="POST">
-            <button name="retour" class="connect_btn">Retour</button>
+            <button name="retour" class="connect_btn">Return</button>
         </form>
         
         <?php if(!isset($_SESSION['difficulty']) || isset($_POST['new_word'])){
@@ -89,27 +89,27 @@
 
             <span class="btn_game">
                 <form method="POST">
-                    <?php if ($_SESSION['tries_remaining'] > 0): ?>
-                        <input type="text" placeholder="pamplemousse" name="word_test">
-                        <button name="word_button" class="connect_btn" autocomplete="off">Tester le mot</button><br>
-
-                        <input type="text" placeholder="A, a, ..." name="letter_test">
-                        <button name="letter_button" class="connect_btn" autocomplete="off">Tester la lettre</button><br>
+                    <?php if (!isset($_SESSION['victory'])): ?>
+                        <div class="input-button">
+                            <input type="text" placeholder="pamplemousse" name="word_test">
+                            <button name="word_button" class="connect_btn" autocomplete="off">Test the word</button>
+                        </div>
+                        <div class="input-button">
+                            <input type="text" placeholder="A, a, ..." name="letter_test">
+                            <button name="letter_button" class="connect_btn" autocomplete="off">Test a letter</button>
+                        </div>
                     <?php endif; ?>
-                    <form method="POST">
-                        <button name="new_word" class="connect_btn">Nouveau mot</button>
-                    </form>
+                    <div class="game-actions">
+                        <button name="new_word" class="connect_btn">New word</button>
+                        <?php
+                        $user = hello_user($dbh);
+                            if ($user && $user['admin'] == 1) {
+                        ?>
+                        <button name="show_word" class="connect_btn">Show the word</button>
+                        <?php }?>
+                  </div>
                 </form>
                 
-
-                <?php
-                $user = hello_user($dbh);
-                    if ($user && $user['admin'] == 1) {
-                ?>
-                    <form method="POST">
-                        <button name="show_word" class="connect_btn">Montrer le mot</button>
-                    </form>
-                <?php }?>
             </span>
             </div>
         </main>
