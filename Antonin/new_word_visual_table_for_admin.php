@@ -2,31 +2,7 @@
 require 'config.php';
 require 'functions.php';
 theme();
-
-
-if (isset($_POST['validate_id'])) {
-    $id = (int) $_POST['validate_id'];
-    $stmt = $dbh->prepare("SELECT word_waiting, theme_waiting, difficulty_waiting, points_waiting FROM words_in_waiting WHERE id = ?");
-    $stmt->execute([$id]);
-    $word = $stmt->fetch(PDO::FETCH_ASSOC);
-
-    if ($word) {
-        $query = $dbh->prepare("INSERT INTO words (word, difficulty, theme, word_point) VALUES (?, ?, ?,?)");
-        $query->execute([
-            $word['word_waiting'],
-            $word['difficulty_waiting'],
-            $word['theme_waiting'],
-            $word['points_waiting']
-        ]);
-
-        $dbh->prepare("DELETE FROM words_in_waiting WHERE id = ?")->execute([$id]);
-    }
-}
-
-if (isset($_POST['reject_id'])) {
-    $id = (int) $_POST['reject_id'];
-    $dbh->prepare("DELETE FROM words_in_waiting WHERE id = ?")->execute([$id]);
-}
+validate_reject_btn($dbh);
 $new_word = new_word_board($dbh);
 
 ?>

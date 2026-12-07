@@ -3,10 +3,9 @@ require "config.php";
 require "functions.php";
 theme(); 
 $user = hello_user(  $dbh);
-
-if(isset($_POST['table_demand_visual'])){
-    header('Location:new_word_visual_table_for_admin.php');
-}
+$word_error = '';
+form_for_new_word();
+$show_form = $_SESSION['show_form_new_word'] ?? false;
 ?>
 
 <!DOCTYPE html>
@@ -40,57 +39,23 @@ if(isset($_POST['table_demand_visual'])){
                 <?php if ($user && $user['admin'] == 1): ?>
         
                 <div>
-                    <button name="new_word" class="connect_btn new_btn_word">Add new world</button>
+                    <button name="new_word_add" class="connect_btn new_btn_word">Add new world</button>
                 </div>
                 <?php endif;?>
                 <div class="new_word_btn">
                 <?php 
                     if(isset($_POST['new_word_send'])){
-                   //bouton ajouter un mot
-                        $theme_for_new_word = $_POST['new_word_in_theme'] ?? '';
-                        $new_word_in_theme = '';
-                            switch ($theme_for_new_word){
-                                case "zelda_new_word":
-                                    $new_word_in_theme = "zelda";
-                                    break;
-                                case "minecraft_new_word":
-                                    $new_word_in_theme = "minecraft";
-                                    break;
-                                case "endfield_new_word":
-                                    $new_word_in_theme = "endfield";
-                                    break;
-                            }
-                        $difficulty_for_new_word = $_POST['new_word_in_difficulty'] ?? '';
-                        $new_word_in_difficulty = '';
-                            switch ($difficulty_for_new_word){
-                                case "easy_new_word":
-                                    $new_word_in_difficulty = "easy";
-                                    $points_for_new_word = "3";
-                                    break;
-                                case "medium_new_word":
-                                    $new_word_in_difficulty = "medium";
-                                    $points_for_new_word = "5";
-                                    break;
-                                case "hard_new_word":
-                                    $new_word_in_difficulty = "hard";
-                                    $points_for_new_word = "10";
-                                    break;
-                            }                      
-                            
-                     $new_word = trim($_POST['new_word'] ?? '');      
-                    if ($new_word_in_theme !== '' && $new_word_in_difficulty !== '' && $new_word !== '') {
-                            $insert = $dbh->prepare('INSERT INTO words_in_waiting(word_waiting, theme_waiting, difficulty_waiting, points_waiting)VALUES(?, ?, ?, ?)');
-                            $insert->execute(array($new_word, $new_word_in_theme, $new_word_in_difficulty, $points_for_new_word));                               
+                  
+                        add_new_word_btn($dbh);
                     }
-                    }
-                    //fin ajout de mot
-
                     
+
+                    if($show_form){
                     ?>
-        
+                    
                     <nav class="add_word">
                         <form method="POST">
-                                    <button class="connect_btn">close</button>
+                                    <button class="connect_btn" name="close_btn">close</button>
                                 <select name="new_word_in_theme" class="choose_for_new_word">
                                     <option>-----Choice the theme of your new word !-------</option>
                                     <option value="zelda_new_word">Zelda</option>
@@ -105,6 +70,9 @@ if(isset($_POST['table_demand_visual'])){
                                 </select>
                             
                             <input type="text" placeholder="Mot a injecter" name="new_word" class="new_word_string">
+                            <?php if ($word_error !== ''): ?>
+                                <p role="alert"><?= htmlspecialchars($word_error, ENT_QUOTES, 'UTF-8') ?></p>
+                            <?php endif; ?>
                             <button name="new_word_send" class="connect_btn">Send</button>
                         </form>
                     </nav>
@@ -115,7 +83,8 @@ if(isset($_POST['table_demand_visual'])){
                 <form method="POST">
                     <button name="table_demand_visual" class="connect_btn">See the new ask for new words !</button>
                 </form>
-                <?php endif;?>
+                <?php endif;
+                }?>
         </form>
     </div>
     </main>
