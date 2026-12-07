@@ -91,12 +91,6 @@ function game($games) {
             echo "L'image donnée en argument n'existe ni en .png ni en .jpg";
         }
     }
-
-    function arrow(){
-        if(isset($_POST['arrow'])){
-
-        }
-    }
     function game_list(PDO $dbh){
                         $query = $dbh->prepare("SELECT name, description, page_link, id_games, image_link FROM list_of_game");
                         $query->execute();
@@ -150,7 +144,7 @@ function game($games) {
     }
 }
 
-function score_board($dbh, string $difficulty) {
+function score_board($dbh, string $difficulty, string $theme) {
     $query = $dbh->prepare("
         SELECT
             users.id AS user_id,

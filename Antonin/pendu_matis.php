@@ -23,9 +23,7 @@
         }
         if(isset($_POST['new_word'])){
             unset($_SESSION['difficulty'], $_SESSION['word']);
-        }
-        
-        
+        }                               
 ?>
 <!DOCTYPE html>
 <html lang="en">
