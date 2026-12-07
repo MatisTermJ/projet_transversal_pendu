@@ -112,13 +112,9 @@
                             
                         </form>
                         <form method="POST">
-<<<<<<< HEAD
-                            <button name="bouton" class="arrow"><img src="fleche.png" alt="arrow"class="arrow"></button>  
-=======
                             <button name="bouton" class="arrow_btn">
                                 <img src="Arrow.png" alt="Flèche" width=50%>
                             </button>  
->>>>>>> 9ed16f0fec06626cc39e668caddcda8f9a0fa243
                         </form>
                     
                 </div>  
@@ -128,48 +124,10 @@
             <?php
                     if ($user && $user['admin'] == 1) {         
                 ?>
-<<<<<<< HEAD
-                <div class="admin_things">
-                    <div class="all_admin_things_for_this_page">
-                        <div class="btn_for_admin">
-                            <div class="admin_text">
-                                <p>All button for admin, hello you !!</p>
-                            </div>
-                            <div>
-                                <form method="POST">
-                                    <button class="new_game_btn" name="new_game">Ajouter un jeu !</button>
-                                </form>
-                            </div>
-                        </div>
-                    </div>
-                    
-                                    
-                        <?php if($show_form):?>
-                        <div class="admin_btn">
-                            <form method="POST">
-                                <div>
-                                    <button class="close_btn">close</button>
-                                </div>
-                                <div class="name__page_link">
-                                    <input type="text" name="name_game" placeholder="Name of new game" autocomplete="off">
-                                    <input type="text" name="page_link" placeholder="Link to the page of new game" autocomplete="off"></br>
-                                    <input type="text" name="image_link" placeholder="Link of image">
-                                </div>
-                                <div >
-                                <input class="description_new_game" type="text" name="description" placeholder="Description du jeu" autocomplete="off"></br>
-                                </div>
-                                <div class="btn_for_new_game">
-                                <button name="new_game_confirm" class="new_game_btn"> Confirmer le nouveau jeu !</button> 
-                                </div>           
-                            </form>
-                        </div>
-                    <?php endif;?>
-=======
                 <div class="game_button">
                     <form method="POST">
                         <button class="connect_btn">Add a game</button>
                     </form>
->>>>>>> 9ed16f0fec06626cc39e668caddcda8f9a0fa243
                 </div>
                 <?php 
                 if(isset($_POST['new_game_confirm'])){
