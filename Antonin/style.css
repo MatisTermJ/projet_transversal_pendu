@@ -476,6 +476,7 @@ main.new_word{
     .theme_bouton{
         width: min(100%, 56rem);
         margin-inline: auto;
+        flex-direction: column;
         align-items: stretch;
         gap: 0.75rem;
     }
@@ -496,8 +497,8 @@ main.new_word{
     }
 
     .theme_bouton .imgg{
-        width: 6rem;
-        height: 6rem;
+        width: 9rem;
+        height: 9rem;
         flex: 0 0 auto;
         object-fit: contain;
     }
