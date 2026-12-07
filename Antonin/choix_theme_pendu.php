@@ -3,6 +3,7 @@ require "config.php";
 require "functions.php";
 theme(); 
 $user = hello_user(  $dbh);
+$word_error = '';
 
 if(isset($_POST['table_demand_visual'])){
     header('Location:new_word_visual_table_for_admin.php');
@@ -37,9 +38,9 @@ $show_form = $_SESSION['show_form_new_word'] ?? false;
         <form method="POST">
            <br>
                 <div class="theme_bouton">
-                    <button name="Zelda" class="connect_btn theme-zelda"><img src="mojo.jpg" alt="mojo" width=6.25rem class="imgg">Zelda Theme</button><br>
-                    <button name="Minecraft" class="connect_btn theme-minecraft"><img src="minecraft.jpg" alt="minecraft" width=6.25rem class="imgg">Minecraft Theme</button><br>
-                    <button name="Endfield" class="connect_btn theme-endfield"><img src="endfield1.jpg" alt="endfield" width=6.25rem class="imgg">Arknight : Endfield Theme</button><br>
+                    <button name="Zelda" class="connect_btn theme-zelda"><img src="mojo.jpg" alt="mojo" width="180" class="imgg">Zelda Theme</button><br>
+                    <button name="Minecraft" class="connect_btn theme-minecraft"><img src="minecraft.jpg" alt="minecraft" width="180" class="imgg">Minecraft Theme</button><br>
+                    <button name="Endfield" class="connect_btn theme-endfield"><img src="endfield1.jpg" alt="endfield" width="180" class="imgg">Arknight : Endfield Theme</button><br>
                 </div>
                 <br>
                 <div class="rule_bouton">
@@ -88,8 +89,14 @@ $show_form = $_SESSION['show_form_new_word'] ?? false;
                             
                     $new_word = trim($_POST['new_word'] ?? '');      
                     if ($new_word_in_theme !== '' && $new_word_in_difficulty !== '' && $new_word !== '') {
-                            $insert = $dbh->prepare('INSERT INTO words_in_waiting(word_waiting, theme_waiting, difficulty_waiting, points_waiting)VALUES(?, ?, ?, ?)');
-                            $insert->execute(array($new_word, $new_word_in_theme, $new_word_in_difficulty, $points_for_new_word));                               
+                         $existing_word = $dbh->prepare('SELECT 1 FROM words WHERE word = ? AND theme = ? LIMIT 1');
+                         $existing_word->execute([$new_word, $new_word_in_theme]);
+                         if ($existing_word->fetchColumn()) {
+                             $word_error = 'This word is already exists';
+                         } else {
+                             $insert = $dbh->prepare('INSERT INTO words_in_waiting(word_waiting, theme_waiting, difficulty_waiting, points_waiting)VALUES(?, ?, ?, ?)');
+                             $insert->execute(array($new_word, $new_word_in_theme, $new_word_in_difficulty, $points_for_new_word));
+                         }
                     }
                     }
                     //fin ajout de mot
@@ -114,6 +121,9 @@ $show_form = $_SESSION['show_form_new_word'] ?? false;
                                 </select>
                             
                             <input type="text" placeholder="Mot a injecter" name="new_word" class="new_word_string">
+                            <?php if ($word_error !== ''): ?>
+                                <p role="alert"><?= htmlspecialchars($word_error, ENT_QUOTES, 'UTF-8') ?></p>
+                            <?php endif; ?>
                             <button name="new_word_send" class="connect_btn">Send</button>
                         </form>
                     </nav>

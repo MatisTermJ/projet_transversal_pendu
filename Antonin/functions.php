@@ -289,4 +289,100 @@ function coeur(){
                         <?php }}
 }
 
+function test_letter($word_decomposition){
+    $letter = mb_strtolower(trim($_POST['letter_test']), 'UTF-8'); // Met l'entrée en minuscule
+    if (mb_strlen($letter, 'UTF-8') === 1) { // On vérifie qu'il y a qu'une seule lettre
+        if(in_array($letter, $word_decomposition, true)){ // On vérifie que cette lettre est présente dans le tableau qui décompose le mot
+            if(!in_array($letter, $_SESSION['letters_found'], true)) {
+                $_SESSION['letters_found'][] = $letter;
+                $_SESSION['alphabet'][$letter] = "green";
+                $_SESSION['tries'][$letter] = "green";
+            }
+        }else{
+            if (!isset($_SESSION['tries'][$letter])) {
+                $_SESSION['tries'][$letter] = 'red';
+                $_SESSION['tries_remaining'] -= 1;
+            }
+            $_SESSION['alphabet'][$letter] = 'red';
+        }  
+    }else{
+        echo "Il faut mettre qu'une seule lettre";
+    }
+}
+function test_word($word_decomposition){
+    $guess = mb_strtolower(trim($_POST['word_test']), 'UTF-8');
+    $secret_word = mb_strtolower(trim($_SESSION['word']), 'UTF-8');
+
+    if($guess === $secret_word){
+        $_SESSION['letters_found'] = array_values(array_unique($word_decomposition));
+        $_SESSION['tries'][$guess] = "green";
+        $_SESSION['victory'] = 1;
+        $_SESSION['wordPoint'] += 5; // Valeur arbitraire à changer
+    }else{
+        if (!isset($_SESSION['tries'][$guess])){
+            $_SESSION['tries'][$guess] = "red";
+            if ($_SESSION['tries_remaining'] - 2 <= 0){
+                $_SESSION['tries_remaining'] = 0;
+            }else{
+                $_SESSION['tries_remaining'] -= 2;
+            }
+        }
+    }
+}
+
+function affichage($word_decomposition, $dbh){
+    
+    $word_found = [];
+
+    foreach ($word_decomposition as $character) {
+        if (in_array($character, $_SESSION['letters_found'], true)) {
+            $word_found[] = $character;
+        } else {
+            $word_found[] = '_';
+        }
+    }?>
+    <div>
+    <?php
+    coeur();
+    echo "<br>";
+    ?>
+    </div>
+    <div>
+    <?php
+    echo implode(' ', $word_found) . '<br>'; // Affichage du mot
+    ?>
+    </div>
+    <div>
+    <?php
+    foreach($_SESSION['alphabet'] as $letter => $couleur){
+        echo '<span class="letter_' . ($couleur ?? 'black') . '">' . htmlspecialchars($letter, ENT_QUOTES, 'UTF-8') . ' </span>';
+    }?>
+    </div>
+    <div>
+    <?php
+    echo '<h4> Essais : </h4>';
+    foreach($_SESSION['tries'] as $letter => $couleur){
+        echo '<span class="letter_' . ($couleur ?? 'black') . '">' . htmlspecialchars($letter, ENT_QUOTES, 'UTF-8') . ' </span>';
+    }?>
+    </div>
+    <div>
+    <?php
+    if(isset($_POST['show_word'])){
+        echo '<h3 class="game_text">' . $_SESSION['word'];
+    }?>
+    </div>
+    <?php
+    
+    end_game($_SESSION['tries_remaining']);
+    if(isset($_SESSION['victory'])){
+        export_bdd($dbh, $_SESSION['id'], $_SESSION['wordId'], $_SESSION['difficulty'], count($_SESSION['tries']), $_SESSION['victory'], $_SESSION['wordPoint']);
+    }
+    
+    if (!in_array('_', $word_found, true)) {
+        echo "<br>Bravo, tu as trouvé le mot !";
+    }elseif ($_SESSION['tries_remaining'] == 0){ // Si on a plus de vie on perd la partie    
+        echo "<br>Vous avez perdu !";
+    }   
+}
+
 ?>

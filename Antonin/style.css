@@ -63,6 +63,19 @@ body{
 h1{
     font-size: 3.125rem;
 }
+h2{
+    font-size: 2.188rem;
+    color: rgb(227, 137, 26);
+}
+h4{
+        font-size: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+.letter_black{
+    border-radius: 0.7rem 0.7rem 0.7rem 0.7rem;
+    color: #ff8300;
+}
+
 .imgg{
     border-radius: 1.25rem;
 }
@@ -79,6 +92,11 @@ h1{
     padding: 3.125rem;
     cursor: url("curseur_kirby_32.png"), pointer;
 }
+
+.connect_btn.theme-endfield{
+    cursor: url("souris_2_AKE_32.png") 0 0, pointer;
+}
+
 .game_btn:hover{
     border-radius: 0.625rem;
     border: 0.125rem solid rgb(209, 81, 81);
@@ -89,7 +107,7 @@ h1{
 }
 .game_text{
     font-weight: 600;
-    color: white;
+    color: #ff8300;
 }
 .choice{
     display: flex;
@@ -445,7 +463,528 @@ main.new_word{
     display: flex;
     align-items: center;
     gap: 0.625rem;
+    border-radius: 2rem;
 }
 .bouton_theme{
     margin-right: 6.25rem;
+}
+
+.score-page__main{
+    box-sizing: border-box;
+    width: min(calc(100% - 2rem), 64rem);
+    margin: clamp(1.5rem, 5vh, 4rem) auto;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+    border: 0.125rem solid rgba(255, 255, 255, 0.25);
+    border-radius: 1.5rem;
+    background: rgba(255, 255, 255, 0.12);
+    box-shadow: 0 0.625rem 1.875rem rgba(0, 0, 0, 0.25);
+    backdrop-filter: blur(0.5rem);
+}
+
+.score-page__filter-form{
+    margin: 0 0 1rem;
+}
+
+.score-page__controls{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+}
+
+.score-page__button{
+    min-height: 2.75rem;
+    padding: 0.75rem 1.25rem;
+    color: #2F3E47;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.score-page__button--easy{
+    --btn-clair: #DBEFC8;
+    --btn-fonce: #67C787;
+}
+
+.score-page__button--medium{
+    --btn-clair: #FBAB8E;
+    --btn-fonce: #F76631;
+}
+
+.score-page__button--hard{
+    --btn-clair: #F79196;
+    --btn-fonce: #EE111C;
+}
+
+.score-page__button.theme-zelda,
+.score-page__button--hard{
+    color: #FFFFFF;
+}
+
+.score-page__title{
+    margin: 1.5rem 0 1rem;
+    text-align: center;
+}
+
+.score-page__table-wrap{
+    overflow: hidden;
+    border: 0.063rem solid rgba(255, 255, 255, 0.45);
+    border-radius: 1rem;
+    box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.2);
+}
+
+.score-page__table{
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.score-page__table th,
+.score-page__table td{
+    padding: 0.875rem 1rem;
+    text-align: left;
+}
+
+.score-page__table thead{
+    background: linear-gradient(45deg, rgb(76, 4, 109), rgb(117, 12, 12));
+    color: white;
+}
+
+.score-page__table th:last-child,
+.score-page__table td:last-child{
+    width: 8rem;
+    text-align: right;
+}
+
+.score-page__table tbody td{
+    background: rgba(255, 252, 230, 0.94);
+    color: #2F3E47;
+    border-bottom: 0.063rem solid rgba(76, 4, 109, 0.15);
+}
+
+.score-page__table tbody tr:last-child td{
+    border-bottom: 0;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media (min-width: 1025px){
+    .theme_bouton{
+        width: min(100%, 56rem);
+        margin-inline: auto;
+        align-items: stretch;
+        gap: 0.75rem;
+    }
+
+    .theme_bouton > br{
+        display: none;
+    }
+
+    .theme_bouton .connect_btn{
+        flex: 1 1 0;
+        min-width: 0;
+        min-height: 6rem;
+        margin: 0;
+        padding: 0.5rem 0.75rem;
+        box-sizing: border-box;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .theme_bouton .imgg{
+        width: 6rem;
+        height: 6rem;
+        flex: 0 0 auto;
+        object-fit: contain;
+    }
+}
+
+@media (min-width: 501px) and (max-width: 1024px){
+    *,
+    *::before,
+    *::after{
+        box-sizing: border-box;
+    }
+
+    img{
+        max-width: 100%;
+        height: auto;
+    }
+
+    body{
+        width: 100%;
+        overflow-x: hidden;
+    }
+
+    main{
+        min-width: 0;
+        max-width: 100%;
+        padding: 1rem;
+    }
+
+    h1{
+        font-size: clamp(2rem, 5vw, 3rem);
+        overflow-wrap: anywhere;
+    }
+
+    h2{
+        font-size: clamp(1.5rem, 3.5vw, 2rem);
+    }
+
+    h4{
+        font-size: clamp(1.25rem, 3vw, 1.75rem);
+    }
+
+    .buttons_connection{
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .game{
+        flex-wrap: wrap;
+        gap: 1rem;
+    }
+
+    .game_btn{
+        width: min(100%, 46rem);
+        margin: 1rem;
+        padding: clamp(1.25rem, 4vw, 2rem);
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1rem;
+    }
+
+    .game_btn img{
+        max-width: 100%;
+        height: auto;
+    }
+
+    .scoreTable{
+        align-items: center;
+        padding: 1.5rem;
+    }
+
+    .register{
+        width: calc(100% - 2rem);
+        max-width: 31.25rem;
+        margin: 2rem auto;
+    }
+
+    .theme_bouton{
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+        padding-inline: 0;
+    }
+
+    .theme_bouton .connect_btn{
+        width: 100%;
+        max-width: none;
+        min-height: 2.75rem;
+        margin: 0.25rem 0;
+    }
+
+    .difficulties-container{
+        padding: clamp(1.25rem, 4vw, 2rem);
+        margin: 1rem;
+        border-radius: 1.75rem;
+    }
+
+    .difficulties-container form{
+        gap: 1.25rem;
+    }
+
+    .difficulties-container .imgg{
+        width: clamp(6rem, 16vw, 10rem);
+        height: auto;
+        margin-left: 0;
+    }
+
+    .difficulty{
+        min-height: 5rem;
+        padding: 0.75rem;
+    }
+
+    .btn_game{
+        width: min(100%, 40rem);
+        align-items: stretch;
+        margin: 1rem auto;
+    }
+
+    .btn_game input{
+        width: calc(100% - 1.25rem);
+        max-width: 100%;
+        min-height: 2.75rem;
+    }
+
+    .connect_btn,
+    .arrow_btn{
+        min-height: 2.75rem;
+    }
+
+    .site-header .container,
+    .site-header .nav{
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .site-header .nav{
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+    }
+
+    table{
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th,
+    td{
+        padding: 0.75rem;
+        overflow-wrap: anywhere;
+    }
+
+    .score-page__main{
+        width: calc(100% - 1.5rem);
+        max-width: 100%;
+        padding: 0.75rem;
+    }
+
+    .score-page__controls{
+        gap: 0.5rem;
+    }
+
+    .score-page__table{
+        max-width: 100%;
+        table-layout: fixed;
+    }
+
+    .score-page__table th,
+    .score-page__table td{
+        padding: 0.5rem;
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 500px){
+    *,
+    *::before,
+    *::after{
+        box-sizing: border-box;
+    }
+
+    img{
+        max-width: 100%;
+        height: auto;
+    }
+
+    body{
+        width: 100%;
+        overflow-x: hidden;
+        font-size: 1rem;
+    }
+
+    main{
+        min-width: 0;
+        max-width: 100%;
+        padding: 0.75rem;
+    }
+
+    h1{
+        font-size: clamp(1.75rem, 8vw, 2.25rem);
+        overflow-wrap: anywhere;
+    }
+
+    h2{
+        font-size: clamp(1.25rem, 6vw, 1.625rem);
+    }
+
+    .game_choice{
+        padding: 0.75rem;
+    }
+
+    .buttons_connection{
+        justify-content: center;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 0.375rem;
+    }
+
+    .buttons_connection form{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .connect_btn,
+    .arrow_btn{
+        min-height: 2.75rem;
+    }
+
+    .game{
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        width: 100%;
+    }
+
+    .game > form:first-child{
+        width: 100%;
+    }
+
+    .game_btn{
+        width: 100%;
+        margin: 0.5rem 0;
+        padding: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.75rem;
+        border-radius: 1.5rem;
+    }
+
+    .game_btn img{
+        width: 100%;
+        max-width: 20rem;
+        height: auto;
+        object-fit: contain;
+    }
+
+    .choice{
+        min-width: 0;
+        flex-wrap: wrap;
+        overflow-wrap: anywhere;
+    }
+
+    .scoreTable{
+        align-items: center;
+        padding: 0.75rem;
+    }
+
+    .scoreTable form{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .register{
+        width: calc(100% - 1rem);
+        max-width: 31.25rem;
+        margin: 1rem auto;
+        padding: 1rem;
+    }
+
+    .register form{
+        max-width: 100%;
+    }
+
+    .register input{
+        width: calc(100% - 1.25rem);
+        max-width: 100%;
+        min-height: 2.75rem;
+    }
+
+    .theme_bouton{
+        flex-direction: column;
+        gap: 0.5rem;
+        padding-inline: 0.5rem;
+    }
+
+    .theme_bouton .connect_btn{
+        width: 100%;
+        max-width: 28rem;
+        min-height: 3rem;
+        margin: 0.25rem 0;
+        justify-content: flex-start;
+        overflow-wrap: anywhere;
+    }
+
+    .theme_bouton .imgg{
+        width: clamp(3rem, 18vw, 5rem);
+        height: auto;
+        object-fit: contain;
+    }
+
+    .difficulties-container{
+        width: calc(100% - 1rem);
+        padding: 1rem;
+        margin: 0.5rem;
+        border-radius: 1.25rem;
+    }
+
+    .difficulties-container form{
+        gap: 0.75rem;
+    }
+
+    .difficulties-container .imgg{
+        width: clamp(4rem, 22vw, 6rem);
+        height: auto;
+        margin-left: 0;
+    }
+
+    .difficulty{
+        min-height: 4.5rem;
+        padding: 0.625rem;
+        gap: 0.625rem;
+        overflow-wrap: anywhere;
+    }
+
+    .difficulty h2{
+        margin-block: 0.5rem;
+    }
+
+    .btn_game{
+        width: 100%;
+        align-items: stretch;
+        margin: 0.75rem auto;
+    }
+
+    .btn_game input{
+        width: calc(100% - 1rem);
+        max-width: 100%;
+        min-height: 2.75rem;
+    }
+
+    main > img{
+        width: clamp(1.5rem, 8vw, 2.25rem);
+        height: auto;
+    }
+
+    .site-header .container,
+    .site-header .nav{
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .site-header .nav{
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+
+    table{
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+    th,
+    td{
+        padding: 0.5rem;
+        overflow-wrap: anywhere;
+    }
 }
