@@ -43,12 +43,8 @@
         
         <?php if(!isset($_SESSION['difficulty']) || isset($_POST['new_word'])){
             difficulty_img();
-<<<<<<< HEAD
-          }
-=======
         }?>
         <?php
->>>>>>> 9ed16f0fec06626cc39e668caddcda8f9a0fa243
         // Voir pour les caractères spéciaux, pour les points, pour le message de fin, pour le début en révélant X lettres, garder l'historique de parties en insérant chaque parties dans la base de données...  
         if(isset($_SESSION['difficulty'])){
 

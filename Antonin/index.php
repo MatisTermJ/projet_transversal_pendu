@@ -1,4 +1,3 @@
-
 <?php
     require 'config.php';   
     require 'functions.php';
@@ -112,13 +111,7 @@
                             
                         </form>
                         <form method="POST">
-<<<<<<< HEAD
                             <button name="bouton" class="arrow"><img src="fleche.png" alt="arrow"class="arrow"></button>  
-=======
-                            <button name="bouton" class="arrow_btn">
-                                <img src="Arrow.png" alt="Flèche" width=50%>
-                            </button>  
->>>>>>> 9ed16f0fec06626cc39e668caddcda8f9a0fa243
                         </form>
                     
                 </div>  
@@ -128,7 +121,6 @@
             <?php
                     if ($user && $user['admin'] == 1) {         
                 ?>
-<<<<<<< HEAD
                 <div class="admin_things">
                     <div class="all_admin_things_for_this_page">
                         <div class="btn_for_admin">
@@ -164,12 +156,6 @@
                             </form>
                         </div>
                     <?php endif;?>
-=======
-                <div class="game_button">
-                    <form method="POST">
-                        <button class="connect_btn">Add a game</button>
-                    </form>
->>>>>>> 9ed16f0fec06626cc39e668caddcda8f9a0fa243
                 </div>
                 <?php 
                 if(isset($_POST['new_game_confirm'])){

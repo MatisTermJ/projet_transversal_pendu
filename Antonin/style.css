@@ -63,18 +63,6 @@ body{
 h1{
     font-size: 50px;
 }
-<<<<<<< HEAD
-.connect_btn:hover{
-    border-radius: 10px;
-    border: 2px solid white;
-    animation: btn_anim 2s linear infinite;
-=======
-h2{
-    font-size: 35px;
-    color: rgb(227, 137, 26);
->>>>>>> 9ed16f0fec06626cc39e668caddcda8f9a0fa243
-}
-
 .imgg{
     border-radius: 20px;
 }
@@ -170,7 +158,6 @@ input::placeholder {
     opacity: 0.5;
 }
 
-<<<<<<< HEAD
 .add_word{
     display: flex;
 flex-direction: column;
@@ -326,16 +313,12 @@ main.new_word{
     50%{box-shadow: 0px 0px 10px 5px rgb(227, 61, 61);}
     100%{box-shadow: 0px 0px 10px 0px rgb(140, 36, 36);}
 }
-@keyframes btn_anim{
-    0% {box-shadow: 0px 0px 20px 10px rgb(147, 93, 26);}
-    50% {box-shadow: 0px 0px 20px 20px rgb(235, 167, 84);}
-    100%{box-shadow: 0px 0px 20px 10px rgb(147, 93, 26);}
-}
+
 @keyframes new_game_btn_animation{
     0%{box-shadow: 0px 0px 10px 2px white;}
     50%{box-shadow: 0px 0px 10px 6px  white;}
     100%{box-shadow: 0px 0px 10px 2px  white;}
-=======
+}
 /*Boutons*/
 .theme-zelda{
     --btn-clair: #CA010C;
@@ -364,15 +347,15 @@ main.new_word{
 .connect_btn{
     background: radial-gradient(circle, var(--btn-clair, #F6C4A3), var(--btn-fonce, #FF7F50));
     border: none;
-    padding: 6px;
-    border-radius: 25px;
+    padding: 0.375rem;
+    border-radius: 1.563rem;
     transition: all 0.5s;
-    margin: 10px;
+    margin: 0.625rem;
     
 }
 .connect_btn:hover{
-    border-radius: 25px;
-    border: 2px solid white;
+    border-radius: 1.563rem;
+    border: 0.125rem solid white;
     animation: btn_anim 2s linear infinite;
 }
 .connect_btn a{
@@ -381,10 +364,10 @@ main.new_word{
 }
 @keyframes btn_anim {
     0%, 100% {
-        box-shadow: 0 0 10px 2px rgb(147, 93, 26);
+        box-shadow: 0 0 0.625rem 0.125rem rgb(147, 93, 26);
     }
     50% {
-        box-shadow: 0 0 24px 6px rgb(235, 167, 84);
+        box-shadow: 0 0 1.5rem 0.375rem rgb(235, 167, 84);
     }
 }
 .arrow_btn {
@@ -403,31 +386,30 @@ main.new_word{
     align-items: start;
     flex-direction: row;
 }
-
 .difficulties-container{
     display: flex;
     background: radial-gradient(circle, var(--btn-clair, #F6C4A3), var(--btn-fonce, #FF7F50));
     align-items: center;
-    padding: 50px;
-    border-radius: 50px;
-    margin: 20px;
+    padding: 3.125rem;
+    border-radius: 3.125rem;
+    margin: 1.25rem;
 }
 .difficulties-container form {
     display: flex;
     flex-direction: column;
-    gap: 45px;
+    gap: 2.813rem;
     width: 100%;
     align-items: left;
 }
 .difficulties-container .imgg {
-    width: 200px;
-    height: 200px;
+    width: 12.5rem;
+    height: 12.5rem;
     object-fit: contain;
-    margin-left: 20px;
+    margin-left: 1.25rem;
 }
 .difficulty {
     border: none;
-    border-radius: 25px;
+    border-radius: 1.563rem;
     width: 100%;
     box-sizing: border-box;
     background: radial-gradient(circle, var(--dif-clair, #F6C4A3), var(--dif-fonce, #FF7F50));
@@ -435,7 +417,7 @@ main.new_word{
     flex-direction: row;
     align-items: center;
     justify-content: flex-start;
-    gap: 16px;
+    gap: 1rem;
     width: 100%;
     box-sizing: border-box;
     text-align: left;
@@ -443,7 +425,15 @@ main.new_word{
 .difficulty h2{
     color: #2F3E47;
 }
-
+.game-container{
+    display: flex;
+    flex-direction: column;
+    background: radial-gradient(circle, var(--btn-clair, #F6C4A3), var(--btn-fonce, #FF7F50));
+    align-items: center;
+    padding: 3.125rem;
+    border-radius: 3.125rem;
+    margin: 1.25rem;
+}
 
 
 
@@ -457,9 +447,8 @@ main.new_word{
 .theme_bouton .connect_btn{
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 0.625rem;
 }
 .bouton_theme{
-    margin-right: 100px;
->>>>>>> 9ed16f0fec06626cc39e668caddcda8f9a0fa243
+    margin-right: 6.25rem;
 }
