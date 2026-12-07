@@ -37,16 +37,14 @@
 </head>
 <body>
     <main>
-
         <form method="POST">
             <button name="retour" class="connect_btn">Retour</button>
         </form>
-
+        
         <?php if(!isset($_SESSION['difficulty']) || isset($_POST['new_word'])){
             difficulty_img();
-          }
-        
-        
+        }?>
+        <?php
         // Voir pour les caractères spéciaux, pour les points, pour le message de fin, pour le début en révélant X lettres, garder l'historique de parties en insérant chaque parties dans la base de données...  
         if(isset($_SESSION['difficulty'])){
 

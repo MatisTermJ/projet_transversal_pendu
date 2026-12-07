@@ -52,30 +52,6 @@ main{
 }
 
 
-.difficulty{
-    display: flex;
-    background-color: rgba(60, 92, 235, 0.91);
-    align-items: center;
-    justify-content: center;
-    padding: 50px;
-    border-radius: 50px;
-}
-.theme_bouton{
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    justify-content: center;
-   
-}
-.theme_bouton .connect_btn{
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-.bouton_theme{
-    margin-right: 100px;
-}
-
 body{
     margin: 0;
     background: linear-gradient(45deg, rgb(86, 9, 68), rgb(117, 12, 12));
@@ -84,10 +60,18 @@ body{
     min-height: 100vh;
     background-repeat: no-repeat;
 }
+h1{
+    font-size: 50px;
+}
+h2{
+    font-size: 35px;
+    color: rgb(227, 137, 26);
+}
 
 .imgg{
     border-radius: 20px;
 }
+
 .game_btn{
     display: flex;
     flex-direction: row;
@@ -192,6 +176,18 @@ input::placeholder {
     --btn-clair: #fffce6;
     --btn-fonce: #FFE72E;
 }
+.difficulty-easy{
+    --dif-clair: #DBEFC8;
+    --dif-fonce: #67C787;
+}
+.difficulty-medium{
+    --dif-clair: #FBAB8E;
+    --dif-fonce: #F76631;
+}
+.difficulty-hard{
+    --dif-clair: #F79196;
+    --dif-fonce: #EE111C;
+}
 .connect_btn{
     background: radial-gradient(circle, var(--btn-clair, #F6C4A3), var(--btn-fonce, #FF7F50));
     border: none;
@@ -235,10 +231,61 @@ input::placeholder {
     flex-direction: row;
 }
 
-h1{
-    font-size: 50px;
+.difficulties-container{
+    display: flex;
+    background: radial-gradient(circle, var(--btn-clair, #F6C4A3), var(--btn-fonce, #FF7F50));
+    align-items: center;
+    padding: 50px;
+    border-radius: 50px;
+    margin: 20px;
 }
-h2{
-    font-size: 35px;
-    color: rgb(227, 137, 26);
+.difficulties-container form {
+    display: flex;
+    flex-direction: column;
+    gap: 45px;
+    width: 100%;
+    align-items: left;
+}
+.difficulties-container .imgg {
+    width: 200px;
+    height: 200px;
+    object-fit: contain;
+    margin-left: 20px;
+}
+.difficulty {
+    border: none;
+    border-radius: 25px;
+    width: 100%;
+    box-sizing: border-box;
+    background: radial-gradient(circle, var(--dif-clair, #F6C4A3), var(--dif-fonce, #FF7F50));
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 16px;
+    width: 100%;
+    box-sizing: border-box;
+    text-align: left;
+}
+.difficulty h2{
+    color: #2F3E47;
+}
+
+
+
+
+.theme_bouton{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+   
+}
+.theme_bouton .connect_btn{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.bouton_theme{
+    margin-right: 100px;
 }

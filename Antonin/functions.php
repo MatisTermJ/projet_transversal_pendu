@@ -61,40 +61,34 @@ function game($games) {
         return $query->fetch();
     }
     function difficulty_img(){
-        if(isset($_SESSION['theme']) && $_SESSION['theme']=='zelda'){
-             ?>
-            <div class="difficulty" >
+        if(isset($_SESSION['theme'])){
+            ?>
+            <div class="difficulties-container <?= "theme-" . $_SESSION['theme']?>" >
                 <form method="POST" name="diff">
-                    <button name="Easy" class="connect_btn"><img src="zelda_peacful.jpg" alt="zelda" width=120px class="imgg"></button>
-                    <button name="Medium" class="connect_btn"><img src="medium_zelda.jpg" alt="medium zelda" width=130px class="imgg"></button>
-                    <button name="Hard" class="connect_btn"><img src="hard_zelda.jpg" alt="hard zelda" width=70px class="imgg"></button>
+                    <button name="Easy" class="difficulty difficulty-easy">
+                        <img src="<?= img_check("images/" . $_SESSION['theme'] . "_easy")?>" width=130px class="imgg">
+                        <h2>Difficulty Easy</h2>
+                    </button>
+                    <button name="Medium" class="difficulty difficulty-medium">
+                        <img src="<?= img_check("images/" . $_SESSION['theme'] . "_medium")?>" width=130px class="imgg">
+                        <h2>Difficulty Medium</h2>
+                    </button>
+                    <button name="Hard" class="difficulty difficulty-hard">
+                        <img src="<?= img_check("images/" . $_SESSION['theme'] . "_hard")?>" width=130px class="imgg">
+                        <h2>Difficulty Hard</h2>
+                    </button>
                 </form>
             </div>
-             <?php
+            <?php
         }
-
-        if(isset($_SESSION['theme']) && $_SESSION['theme']=='minecraft'){
-             ?>
-            <div class="difficulty" >
-                <form method="POST" name="diff">
-                    <button name="Easy" class="connect_btn"><img src="minecraft_peaceful.jpg" alt="zelda" width=120px class="imgg"></button>
-                    <button name="Medium" class="connect_btn"><img src="minecraft_medium.jpg" alt="medium zelda" width=130px class="imgg"></button>
-                    <button name="Hard" class="connect_btn"><img src="minecraft_hard.jpg" alt="hard zelda" width=70px class="imgg"></button>
-                </form>
-            </div>
-             <?php
-        }
-
-        if(isset($_SESSION['theme']) && $_SESSION['theme']=='endfield'){
-             ?>
-            <div class="difficulty" >
-                <form method="POST" name="diff">
-                    <button name="Easy" class="connect_btn"><img src="facille_AKE.png" alt="zelda" width=130px class="imgg"></button>
-                    <button name="Medium" class="connect_btn"><img src="moyen_AKE.png" alt="medium zelda" width=130px class="imgg"></button>
-                    <button name="Hard" class="connect_btn"><img src="difficile_AKE.png" alt="hard zelda" width=130px class="imgg"></button>
-                </form>
-            </div>
-             <?php
+    }
+    function img_check($chemin){
+        if(is_file($chemin . '.png')){
+            return $chemin . '.png';
+        }elseif(is_file($chemin . '.jpg')){
+            return $chemin . '.jpg';
+        }else{
+            echo "L'image donnée en argument n'existe ni en .png ni en .jpg";
         }
     }
 
