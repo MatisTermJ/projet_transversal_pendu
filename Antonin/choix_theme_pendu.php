@@ -3,6 +3,7 @@ require "config.php";
 require "functions.php";
 theme(); 
 $user = hello_user(  $dbh);
+$word_error = '';
 
 if(isset($_POST['table_demand_visual'])){
     header('Location:new_word_visual_table_for_admin.php');
@@ -79,8 +80,14 @@ if(isset($_POST['table_demand_visual'])){
                             
                      $new_word = trim($_POST['new_word'] ?? '');      
                     if ($new_word_in_theme !== '' && $new_word_in_difficulty !== '' && $new_word !== '') {
-                            $insert = $dbh->prepare('INSERT INTO words_in_waiting(word_waiting, theme_waiting, difficulty_waiting, points_waiting)VALUES(?, ?, ?, ?)');
-                            $insert->execute(array($new_word, $new_word_in_theme, $new_word_in_difficulty, $points_for_new_word));                               
+                         $existing_word = $dbh->prepare('SELECT 1 FROM words WHERE word = ? AND theme = ? LIMIT 1');
+                         $existing_word->execute([$new_word, $new_word_in_theme]);
+                         if ($existing_word->fetchColumn()) {
+                             $word_error = 'This word is already exists';
+                         } else {
+                             $insert = $dbh->prepare('INSERT INTO words_in_waiting(word_waiting, theme_waiting, difficulty_waiting, points_waiting)VALUES(?, ?, ?, ?)');
+                             $insert->execute(array($new_word, $new_word_in_theme, $new_word_in_difficulty, $points_for_new_word));
+                         }
                     }
                     }
                     //fin ajout de mot
@@ -105,6 +112,9 @@ if(isset($_POST['table_demand_visual'])){
                                 </select>
                             
                             <input type="text" placeholder="Mot a injecter" name="new_word" class="new_word_string">
+                            <?php if ($word_error !== ''): ?>
+                                <p role="alert"><?= htmlspecialchars($word_error, ENT_QUOTES, 'UTF-8') ?></p>
+                            <?php endif; ?>
                             <button name="new_word_send" class="connect_btn">Send</button>
                         </form>
                     </nav>
