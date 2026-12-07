@@ -1,22 +1,28 @@
-
 <?php
     require 'config.php';   
     require 'functions.php';
     connect();
     register();
     deconnect();
-
-    
     $games = game_list($dbh);
-    $user = hello_user($dbh);  
+    $user = hello_user(  $dbh);
 
         if (!isset($_SESSION['id_games']) || $_SESSION['id_games'] < 1 || $_SESSION['id_games'] > count($games)) {
             $_SESSION['id_games'] = 1;
         }
     game($games);
-    choix_de_jeu($games);
+    choix_de_jeu($games);  
+    
 
     
+                                 if(isset($_POST['new_game'])){
+                                    $_SESSION['show_form_new_game'] = true;
+                                }elseif(isset($_POST['new_game_confirm'])){
+                                    $_SESSION['show_form_new_game'] = false;
+                                }else{
+                                    $_SESSION['show_form_new_game'] = false;
+                                }
+                                $show_form = $_SESSION['show_form_new_game'] ?? false;
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -79,7 +85,15 @@
                         <form method="POST">
                             <button name="pendu" class="game_btn">
                                     <div>
-                                        <img src="Pendu.jpg" alt="zizou" class="imgg">
+                                        
+                                        <?php
+                                                foreach($games as $game){
+                                                        if($game['id_games'] == $_SESSION['id_games']){?>        
+                                                        <img class="image_games" src="<?= htmlspecialchars($game['image_link']) ?>" alt="<?= htmlspecialchars($game['name']) ?>">
+                                                         <?php
+                                                    }
+                                                }
+                                        ?>
                                     </div>
                                     <div class="choice">  
                                         <span>
@@ -97,9 +111,7 @@
                             
                         </form>
                         <form method="POST">
-                            <button name="bouton" class="arrow_btn">
-                                <img src="Arrow.png" alt="Flèche" width=50%>
-                            </button>  
+                            <button name="bouton" class="arrow"><img src="fleche.png" alt="arrow"class="arrow"></button>  
                         </form>
                     
                 </div>  
@@ -109,30 +121,62 @@
             <?php
                     if ($user && $user['admin'] == 1) {         
                 ?>
-                <div class="game_button">
-                    <form method="POST">
-                        <button class="connect_btn">Add a game</button>
-                    </form>
+                <div class="admin_things">
+                    <div class="all_admin_things_for_this_page">
+                        <div class="btn_for_admin">
+                            <div class="admin_text">
+                                <p>All button for admin, hello you !!</p>
+                            </div>
+                            <div>
+                                <form method="POST">
+                                    <button class="new_game_btn" name="new_game">Ajouter un jeu !</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                    
+                                    
+                        <?php if($show_form):?>
+                        <div class="admin_btn">
+                            <form method="POST">
+                                <div>
+                                    <button class="close_btn">close</button>
+                                </div>
+                                <div class="name__page_link">
+                                    <input type="text" name="name_game" placeholder="Name of new game" autocomplete="off">
+                                    <input type="text" name="page_link" placeholder="Link to the page of new game" autocomplete="off"></br>
+                                    <input type="text" name="image_link" placeholder="Link of image">
+                                </div>
+                                <div >
+                                <input class="description_new_game" type="text" name="description" placeholder="Description du jeu" autocomplete="off"></br>
+                                </div>
+                                <div class="btn_for_new_game">
+                                <button name="new_game_confirm" class="new_game_btn"> Confirmer le nouveau jeu !</button> 
+                                </div>           
+                            </form>
+                        </div>
+                    <?php endif;?>
                 </div>
-                <?php }?>
+                <?php 
+                if(isset($_POST['new_game_confirm'])){
+                if(!empty($_POST['name_game']) AND !empty($_POST['description']) AND !empty($_POST['page_link']) AND !empty($_POST['image_link'])){
+                    $name_game = htmlspecialchars($_POST['name_game']);
+                    $description = htmlspecialchars($_POST['description']);
+                    $page_link = htmlspecialchars($_POST['page_link']);
+                    $image_link =  htmlspecialchars($_POST['image_link']);   
+
+                    $insert = $dbh->prepare('INSERT INTO list_of_game(name, description, page_link, image_link)VALUES(?, ?, ?, ?)');
+                    $insert->execute(array($name_game, $description, $page_link, $image_link));                
+               }
+
+               }
+               ?>
             <?php }?>
+            <?php }?>
+            
     </footer>
     
     
 </body>
 
 </html>
-<!--
-<div class="game_button">
-                        <a href="super_game.php"><img src="images.jpg" alt="zizou" class="img2">
-                        <p>Game : The legend of Star Wars</p>
-                        <p>Uwu Kawai</p>
-                        </a>
-                    </div>
-                    <div class="game_button">
-                        <a href="super_game.php"><img src="diddy.jpg" alt="zizou" class="img2">
-                        <p>Game : Five nights at diddy's</p>
-                        <p>Tro drol mdéair</p>
-                        </a>
-                    </div>
-                    -->

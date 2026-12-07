@@ -46,7 +46,10 @@
         }?>
         
         <?php
+        // Voir pour les caractères spéciaux, pour les points, pour le message de fin, pour le début en révélant X lettres, garder l'historique de parties en insérant chaque parties dans la base de données...  
+
         // Si la difficulté n'a pas été choisit alors on n'affiche pas le jeu 
+
         if(isset($_SESSION['difficulty'])){
             ?>
             <div class="game-container <?= "theme-" . $_SESSION['theme']?>" >

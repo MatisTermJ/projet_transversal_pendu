@@ -83,7 +83,6 @@ if(isset($_POST['envoie'])){
                 <input type="email" name="email" placeholder="Tanoxy@gmail.com" autocomplete="off"></br>
                 <label for="pseudo">Password : </label>
                 <input type="password" name="password" placeholder="Password" autocomplete="off"></br>
-
                 <input type="submit" name="envoie">
             </form>
         </div>
