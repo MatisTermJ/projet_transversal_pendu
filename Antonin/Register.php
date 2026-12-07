@@ -65,7 +65,7 @@ if(isset($_POST['envoie'])){
     <title>Register</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body >
+<body>
     <header>
     </header>
     <main>

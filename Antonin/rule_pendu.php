@@ -24,7 +24,7 @@ if (isset($_POST['retour'])) {
         </form>
     </header>
     <main>
-        <div class="container" style="max-width: 800px; margin: 50px auto; color: white;">
+        <div class="container" style="max-width: 50rem; margin: 3.125rem auto; color: white;">
             <h1 style="text-align: center; color: white;">Règles du Jeu du Pendu</h1>
             <br>
             <h2 style="color: white;">Objectif</h2>
@@ -57,7 +57,7 @@ if (isset($_POST['retour'])) {
             <br>
             <div style="text-align: center;">
                 <form method="POST" action="choix_theme_pendu.php">
-                    <button name="jouer" class="connect_btn" style="padding: 15px 30px; font-size: 18px;">Jouer !</button>
+                    <button name="jouer" class="connect_btn" style="padding: 0.938rem 1.875rem; font-size: 1.125rem;">Jouer !</button>
                 </form>
             </div>
         </div>
