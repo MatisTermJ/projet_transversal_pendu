@@ -168,7 +168,6 @@
                     $insert = $dbh->prepare('INSERT INTO list_of_game(name, description, page_link, image_link)VALUES(?, ?, ?, ?)');
                     $insert->execute(array($name_game, $description, $page_link, $image_link));                
                }
-
                }
                ?>
             <?php }?>

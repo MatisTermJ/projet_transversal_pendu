@@ -8,6 +8,15 @@ $word_error = '';
 if(isset($_POST['table_demand_visual'])){
     header('Location:new_word_visual_table_for_admin.php');
 }
+
+if(isset($_POST['new_word_add'])){
+    $_SESSION['show_form_new_word'] = true;
+}elseif(isset($_POST['close_btn'])){
+    $_SESSION['show_form_new_word'] = false;
+}else{
+    $_SESSION['show_form_new_word'] = false;
+}
+$show_form = $_SESSION['show_form_new_word'] ?? false;
 ?>
 
 <!DOCTYPE html>
@@ -41,7 +50,7 @@ if(isset($_POST['table_demand_visual'])){
                 <?php if ($user && $user['admin'] == 1): ?>
         
                 <div>
-                    <button name="new_word" class="connect_btn new_btn_word">Add new world</button>
+                    <button name="new_word_add" class="connect_btn new_btn_word">Add new world</button>
                 </div>
                 <?php endif;?>
                 <div class="new_word_btn">
@@ -78,7 +87,7 @@ if(isset($_POST['table_demand_visual'])){
                                     break;
                             }                      
                             
-                     $new_word = trim($_POST['new_word'] ?? '');      
+                    $new_word = trim($_POST['new_word'] ?? '');      
                     if ($new_word_in_theme !== '' && $new_word_in_difficulty !== '' && $new_word !== '') {
                          $existing_word = $dbh->prepare('SELECT 1 FROM words WHERE word = ? AND theme = ? LIMIT 1');
                          $existing_word->execute([$new_word, $new_word_in_theme]);
@@ -92,12 +101,12 @@ if(isset($_POST['table_demand_visual'])){
                     }
                     //fin ajout de mot
 
-                    
+                    if($show_form){
                     ?>
-        
+                    
                     <nav class="add_word">
                         <form method="POST">
-                                    <button class="connect_btn">close</button>
+                                    <button class="connect_btn" name="close_btn">close</button>
                                 <select name="new_word_in_theme" class="choose_for_new_word">
                                     <option>-----Choice the theme of your new word !-------</option>
                                     <option value="zelda_new_word">Zelda</option>
@@ -125,7 +134,8 @@ if(isset($_POST['table_demand_visual'])){
                 <form method="POST">
                     <button name="table_demand_visual" class="connect_btn">See the new ask for new words !</button>
                 </form>
-                <?php endif;?>
+                <?php endif;
+                }?>
         </form>
     </div>
     </main>
