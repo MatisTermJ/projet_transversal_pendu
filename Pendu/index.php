@@ -5,7 +5,7 @@
     register_btn();
     deconnect_btn();
     $games = game_list($dbh);
-    $user = hello_user(  $dbh);
+    $user = hello_user($dbh);
 
         
     game($games);
