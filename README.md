@@ -4,7 +4,7 @@ Projet d'Antonin, Abdelaziz et Matis
 
 Le pendu
 
-Après avoir choisi les thèmes sur la page précédente, on doit maintenant choisir la difficulté qu'aura le mot. Une fois la difficulté et le thème du mot choisis, on importe tous les mots de la base ayant cette difficulté et ce thème. On en fait une liste dans laquelle on tire un index aléatoire, qui sera le mot de la partie. On initialise également, s'il n'existe pas, le compteur d'essais restants et le nombre de lettres à révéler en fonction de la difficulté. On définit deux variables « previous_ » en cas de changement de difficulté ou de thème.
+Après avoir choisi les thèmes sur la page précédente, on doit maintenant choisir la difficulté qu'aura le mot. En cliquant sur le bouton on utilise la fonction qui permet de définir la difficulté de la partie et on supprime tout résidu de mot avec une autre fonction. Une fois la difficulté et le thème du mot choisis, on importe tous les mots de la base ayant cette difficulté et ce thème. On en fait une liste dans laquelle on tire un index aléatoire, qui sera le mot de la partie. On initialise également, s'il n'existe pas, le compteur d'essais restants et le nombre de lettres à révéler en fonction de la difficulté. On définit deux variables « previous_ » en cas de changement de difficulté ou de thème.
 
 Ensuite, la partie débute : on réinitialise toutes les variables de jeu pour effacer toute trace de jeu indésirable, que l'on fasse « New word » ou que l'on change simplement de thème et/ou de difficulté. On révèle ensuite la ou les lettres de début de jeu, que l'on met dans le tableau des lettres trouvées.
 
