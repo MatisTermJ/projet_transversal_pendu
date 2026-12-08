@@ -5,7 +5,7 @@
     register_btn();
     deconnect_btn();
     $games = game_list($dbh);
-    $user = hello_user(  $dbh);
+    $user = hello_user($dbh);
 
         
     game($games);
@@ -57,8 +57,7 @@
                         <div class="scoreTable">
                             <form method="POST">
                                 <button><a href="TableScore.php" class="connect_btn">Hangman scoreboard</a></button>
-                                <button class="connect_btn">Star Wars scoreboard</button>
-                                <button class="connect_btn">Diddy scoreboard</button>
+                        
                             </form>
                         </div>
                         <?php

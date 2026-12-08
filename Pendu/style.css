@@ -43,7 +43,8 @@ main{
     display: flex;
     justify-content: right;
     align-items: right;
-    background-color: cyan;
+    background-color: rgb(89, 7, 152);
+    border-radius: 20px;
     flex-direction: column;
     padding: 3.125rem 3.125rem 3.125rem 3.125rem;
 }
