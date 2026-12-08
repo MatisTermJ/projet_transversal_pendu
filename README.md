@@ -84,4 +84,145 @@ On prend notre variable $dbh qu'on récupère dans config.php sur les autres pag
 
  A présent les explications serons moindre, car il s'agit d'un code qui ressemble beaucoup au code précédents. A chaque nouveauté nous ferons un arrêt dessu pour expliquer, mais le reste du code ne sera plus expliquer, juste a quoi sert cette fonction.
 
- La fonctions game sert ici 
+ La fonctions game sert ici à envoyer l'utilisateur vers la page du jeu qu'il a choisi dans le catalogue. Elle reçoit la liste des jeux dans le paramètre "$games". Avec "isset($_POST['pendu'])", nous vérifions que le bouton du jeu a été cliqué. La boucle "foreach" parcourt ensuite les jeux un par un. Si l'identifiant du jeu parcouru correspond à celui gardé dans "$_SESSION['id_games']", nous utilisons son "page_link" pour construire l'adresse de redirection. "exit" arrête immédiatement le reste du code après cette redirection : la page d'accueil ne continue donc pas à s'afficher.
+
+ Récapitulatif :
+ La fonction game($games) retrouve le jeu sélectionné dans la liste et redirige l'utilisateur vers sa page.
+
+ La fonction suivante est "choix_de_jeu($games)". Elle permet de faire défiler les jeux du catalogue avec le bouton fléché. "empty($games)" vérifie que la liste n'est pas vide. Si aucun jeu n'est encore sélectionné, nous enregistrons dans la session l'identifiant du premier jeu. Lorsque le bouton "bouton" est envoyé, l'opération avec le signe "%" fait revenir au premier jeu après le dernier. "(int)" transforme la valeur obtenue en nombre entier.
+
+ Récapitulatif :
+ La fonction choix_de_jeu($games) conserve l'identifiant du jeu affiché et permet de passer au suivant, puis de recommencer au début de la liste.
+
+ La fonction "$show_form = new_game_btn_show()" décide si le formulaire d'ajout d'un jeu doit être affiché. Si le bouton "new_game" a été cliqué, elle met la valeur "true" dans "$_SESSION['show_form_new_game']". Si le bouton de confirmation a été cliqué, ou si aucune de ces actions n'a eu lieu, elle met cette valeur à "false". Le mot-clé "elseif" signifie « sinon, si » : la deuxième condition est vérifiée seulement si la première n'est pas vraie. Enfin, "return" renvoie la valeur à la page, qui la range dans "$show_form". Le symbole "??" donne une valeur de remplacement lorsque la valeur de gauche n'existe pas.
+
+ Récapitulatif :
+ La fonction new_game_btn_show() mémorise si le formulaire d'ajout d'un jeu doit être ouvert et renvoie cette information à index.php.
+
+ Une dernière fonction est appelée dans index.php uniquement lorsque la personne connectée est administratrice : "liste_of_game($dbh)". Elle se trouve dans le pied de page et récupère les informations saisies dans le formulaire d'ajout d'un jeu. "empty()" vérifie que chaque champ est renseigné. La fonction utilise ensuite une requête SQL "INSERT INTO" pour ajouter le nom, la description et les liens du jeu dans la table "list_of_game". Les points d'interrogation sont remplacés par les valeurs envoyées à "execute()". "htmlspecialchars()" convertit les caractères spéciaux avant de préparer ces valeurs.
+
+ Récapitulatif :
+ La fonction liste_of_game($dbh) ajoute un jeu au catalogue lorsque les quatre champs du formulaire sont remplis. Elle est appelée dans la partie réservée à l'administrateur.
+
+ IIème partie/Functions pour la page "choix_theme_pendu.php" :
+ La page "choix_theme_pendu.php" utilise les fonctions suivantes :
+     theme();
+     hello_user($dbh);
+     form_for_new_word();
+     add_new_word_btn($dbh);
+
+ La fonction "theme()" vérifie quel thème a été choisi. Pour chaque bouton, elle enregistre le nom du thème dans la session puis redirige vers "pendu.php". Le bouton "retour" renvoie vers "index.php". La fonction "hello_user($dbh)" est la même que celle déjà expliquée pour index.php : elle nous permet notamment de savoir si la personne est administratrice et d'afficher le bouton d'ajout de mot.
+
+ La fonction "form_for_new_word()" gère l'ouverture et la fermeture du formulaire d'ajout de mot. Le bouton "table_demand_visual" redirige vers la page qui permet à l'administrateur de vérifier les propositions. Le bouton "new_word_add" ouvre le formulaire en enregistrant "true" dans la session ; le bouton "close_btn" le ferme en enregistrant "false". La page utilise cette valeur pour décider si elle doit afficher les champs du formulaire.
+
+ Récapitulatif :
+ La fonction form_for_new_word() ouvre ou ferme le formulaire de proposition et permet d'accéder à la page de vérification des propositions.
+
+ La fonction "add_new_word_btn($dbh)" est appelée lorsque le formulaire est envoyé. Les menus déroulants envoient des valeurs comme "zelda_new_word" ou "hard_new_word". Les instructions "switch" et "case" traduisent ces valeurs en thème et difficulté utilisables par notre base de données. Pour chaque difficulté, nous fixons aussi le nombre de points associé au mot. "trim()" retire les espaces placés au début ou à la fin du mot.
+
+ Si le thème, la difficulté et le mot ont tous été choisis, une première requête "SELECT 1" cherche si ce mot existe déjà pour ce thème. "LIMIT 1" arrête cette recherche dès qu'une correspondance est trouvée et "fetchColumn()" récupère la première valeur de la ligne. Si le mot n'existe pas encore, une requête "INSERT INTO" l'ajoute à la table "words_in_waiting". Il s'agit d'une liste de propositions : le mot n'est pas directement ajouté à la liste des mots du jeu. Si le mot existe, la fonction prépare un message d'erreur dans "$word_error". Cette variable reste toutefois locale à la fonction et n'est pas renvoyée à la page.
+
+ Récapitulatif :
+ La fonction add_new_word_btn($dbh) vérifie les choix du formulaire, empêche de proposer deux fois le même mot pour un thème et place les nouvelles propositions en attente de validation.
+
+ IIIème partie/Functions pour la page "pendu.php" :
+ La page "pendu.php" utilise plusieurs fonctions pour choisir la difficulté, préparer une partie, traiter les essais et afficher le résultat :
+     difficulty();
+     new_word();
+     select_word($dbh);
+     difficulty_img();
+     init($dbh);
+     new_game($words, $reveal_letter);
+     interrogation_bdd(...);
+     test_letter($word_decomposition);
+     test_word($word_decomposition);
+     affichage($word_decomposition, $dbh);
+     hello_user($dbh);
+
+ La fonction "difficulty()" enregistre la difficulté choisie (facile, moyenne ou difficile) dans la session. Si le bouton "retour" est envoyé, elle supprime la difficulté et le mot courant avec "unset()", puis renvoie vers la page de choix du thème. La fonction "new_word()" supprime également ces deux valeurs lorsque le bouton "New word" est utilisé ; cela permet à la page de préparer un nouveau mot.
+
+ La fonction "select_word($dbh)" lance une requête pour récupérer des mots et leurs informations. Dans le code actuel, les résultats sont rangés dans une variable locale qui n'est ni renvoyée ni utilisée par la page : la sélection des mots pour la partie est réalisée plus loin par "init($dbh)".
+
+ La fonction "difficulty_img()" affiche les trois boutons de difficulté seulement si un thème est présent dans la session. Elle construit le nom de la classe CSS et le chemin des images à partir de ce thème, puis appelle "img_check($chemin)" pour trouver le bon fichier. Dans "img_check()", "is_file()" vérifie si le fichier existe d'abord avec l'extension ".png", puis avec ".jpg". La fonction renvoie le premier chemin trouvé. Si aucune image n'existe avec ces deux extensions, elle affiche un message.
+
+ Récapitulatif :
+ Les fonctions difficulty() et new_word() enregistrent ou réinitialisent les choix de partie. difficulty_img() affiche les boutons et img_check() choisit l'image correspondant au thème et à la difficulté.
+
+ La fonction "init($dbh)" prépare les données de la partie. Si le compteur d'essais n'existe pas, elle le fixe à sept. Elle détermine ensuite combien de lettres seront révélées au début : deux en facile, une en moyenne et aucune en difficile. Les valeurs "previous_difficulty" et "previous_theme" servent à comparer les choix actuels avec les choix précédents. Si le thème ou la difficulté a changé, nous vidons la liste de mots mémorisée pour la recharger.
+
+ La requête de cette fonction sélectionne les mots dont la difficulté et le thème correspondent aux choix enregistrés. La méthode "PDO::FETCH_COLUMN" demande à PDO de ne récupérer que la première colonne du résultat, ici le mot. Nous conservons cette liste dans la session pour pouvoir y piocher un mot.
+
+ Récapitulatif :
+ La fonction init($dbh) prépare la liste de mots du thème et de la difficulté sélectionnés et fixe le nombre de lettres révélées et d'essais disponibles.
+
+ La fonction "new_game($words, $reveal_letter)" démarre une nouvelle partie si la liste reçue contient au moins un mot. "random_int()" choisit au hasard un index dans cette liste. "mb_str_split()" découpe le mot en lettres et "mb_strtolower()" le met en minuscules en tenant compte de l'encodage UTF-8. Nous réinitialisons ensuite les lettres trouvées, l'alphabet, les essais, le nombre de vies et les informations de victoire et de points.
+
+ Si des lettres doivent être révélées, une boucle "for" en choisit au hasard. "array_rand()" choisit une position dans le tableau et "array_filter()" retire les occurrences de la lettre déjà choisie, afin de ne pas la révéler deux fois. La fonction anonyme écrite avec "fn" indique à "array_filter()" quel élément conserver. Les lettres révélées sont ajoutées à la session et marquées en vert dans l'alphabet.
+
+ Récapitulatif :
+ La fonction new_game() choisit un mot au hasard, remet à zéro les données de la partie et révèle les lettres prévues par la difficulté.
+
+ Avant de traiter les essais, pendu.php appelle "interrogation_bdd()" pour obtenir l'identifiant et les points du mot sélectionné. Cette fonction construit une requête "SELECT" avec les informations demandées dans ses paramètres et renvoie la première ligne trouvée avec "fetch(PDO::FETCH_ASSOC)". La page garde ensuite l'identifiant et les points en mémoire pour enregistrer le résultat de la partie.
+
+ La fonction "test_letter($word_decomposition)" traite une lettre envoyée par le joueur. "trim()" retire les espaces autour de la saisie et la lettre est mise en minuscules. "mb_strlen()" vérifie qu'elle contient exactement un caractère. "in_array()" cherche ensuite cette lettre dans le tableau qui décompose le mot. Le troisième argument "true" demande une comparaison stricte, c'est-à-dire sans conversion automatique des valeurs.
+
+ Si la lettre est dans le mot et n'a pas déjà été trouvée, la fonction l'ajoute aux lettres trouvées et la marque en vert. Si elle n'y est pas, elle est marquée en rouge et un essai est retiré, mais seulement si cette lettre n'avait pas déjà été essayée. Une saisie qui contient autre chose qu'une seule lettre affiche un message d'erreur.
+
+ Récapitulatif :
+ La fonction test_letter() vérifie une lettre, révèle ses occurrences lorsqu'elle est correcte et retire une vie lorsqu'elle est incorrecte pour la première fois.
+
+ La fonction "test_word($word_decomposition)" compare le mot proposé avec le mot caché, après avoir supprimé les espaces extérieurs et mis les deux mots en minuscules. Si le joueur a trouvé le mot, "array_unique()" évite de répéter plusieurs fois les mêmes lettres dans le résultat, la victoire est enregistrée et cinq points bonus sont ajoutés. Si le mot est faux, il est marqué en rouge et le joueur perd deux essais. La condition vérifie que ce mot n'a pas déjà été essayé et empêche le compteur de descendre sous zéro.
+
+ Récapitulatif :
+ La fonction test_word() valide une bonne réponse et ajoute un bonus, ou retire deux essais pour une mauvaise réponse qui n'a pas déjà été tentée.
+
+ La fonction "affichage($word_decomposition, $dbh)" construit l'affichage de la partie. Elle parcourt les lettres du mot et remplace chaque lettre non trouvée par "_". "implode()" rassemble ensuite ces éléments en une chaîne séparée par des espaces. La fonction affiche aussi l'alphabet avec sa couleur, les essais déjà faits et, si le bouton correspondant a été utilisé, le mot caché.
+
+ Pour afficher les vies, "affichage()" appelle la fonction "coeur()". Celle-ci vérifie le thème et utilise une boucle "for" pour afficher autant d'images de cœurs qu'il reste d'essais. Ensuite, "end_game()" marque la défaite lorsque le nombre d'essais est inférieur ou égal à zéro. Si la session contient un résultat de victoire ou de défaite, la fonction "export_bdd()" enregistre les informations de la partie. Enfin, "affichage()" montre le message de victoire lorsque toutes les lettres sont trouvées, ou le message de défaite lorsqu'il ne reste plus d'essais.
+
+ La fonction "export_bdd()" ajoute une ligne dans la table "games" avec l'identifiant du joueur, celui du mot, la difficulté, le nombre d'essais, le résultat et les points. "NOW()" demande à SQL d'enregistrer la date et l'heure actuelles. La requête est entourée d'un bloc "try/catch" : si PDO rencontre une erreur, le bloc "catch" récupère l'erreur et affiche un message au lieu de poursuivre l'enregistrement. Après l'ajout, la liste de mots mémorisée est réinitialisée.
+
+ Il faut noter une différence entre le message affiché et l'enregistrement : trouver le mot en testant toutes les lettres affiche bien la victoire, mais "test_letter()" ne renseigne pas "$_SESSION['victory']". La condition d'export n'est donc pas déclenchée pour cette victoire. De plus, quand la victoire ou la défaite est enregistrée dans la session, "affichage()" rappelle "export_bdd()" à chaque affichage de la page, sans vérifier si le résultat a déjà été sauvegardé. La fonction "save_game()" existe aussi dans functions.php, mais pendu.php ne l'appelle pas dans le parcours actuel.
+
+ Récapitulatif :
+ La fonction affichage() présente le mot et les essais, vérifie la fin de partie et demande l'enregistrement du résultat. coeur() affiche les vies, end_game() marque la défaite et export_bdd() ajoute la partie à la base de données.
+
+ IVème partie/Functions pour la page "TableScore.php" :
+ La page "TableScore.php" utilise les fonctions suivantes :
+     difficulty_theme_btn();
+     score_board($dbh, $difficulty, $theme);
+
+ La fonction "difficulty_theme_btn()" enregistre dans la session les boutons de difficulté et de thème sélectionnés. Elle utilise des conditions pour associer les noms envoyés par le formulaire aux valeurs attendues dans la base de données. Les scores ne sont chargés qu'une fois que la session contient à la fois une difficulté et un thème.
+
+ La fonction "score_board($dbh, $difficulty, $theme)" prépare la requête SQL du classement. "JOIN" relie les tables "games", "users" et "words" grâce aux identifiants correspondants : nous pouvons ainsi associer chaque résultat au joueur et au thème du mot. "SUM(games.points)" additionne les points d'un joueur. "GROUP BY" regroupe les résultats par joueur, difficulté et thème, et "ORDER BY points DESC" classe les totaux du plus élevé au plus faible. Les filtres "WHERE" limitent le classement à la difficulté et au thème choisis.
+
+ Récapitulatif :
+ La fonction difficulty_theme_btn() mémorise les filtres choisis. score_board() rassemble les parties correspondantes, calcule le total des points de chaque joueur et renvoie le classement.
+
+ Vème partie/Functions pour la page "new_word_visual_table_for_admin.php" :
+ Cette page permet à l'administrateur de consulter les propositions et de les accepter ou de les refuser. Elle utilise :
+     theme();
+     validate_reject_btn($dbh);
+     new_word_board($dbh);
+
+ La fonction "new_word_board($dbh)" récupère les propositions dans "words_in_waiting". "ORDER BY id DESC" les trie de la plus récente à la plus ancienne. La page parcourt ensuite les résultats et affiche chaque mot, son thème et sa difficulté.
+
+ La fonction "validate_reject_btn($dbh)" distingue deux actions grâce aux boutons "validate_id" et "reject_id". La valeur envoyée par le formulaire est convertie en entier avec "(int)". Pour une validation, la fonction récupère d'abord la proposition avec un "SELECT". Si elle existe, une requête "INSERT INTO" l'ajoute à la table "words", puis une requête "DELETE" la supprime de la liste d'attente. Pour un refus, la requête "DELETE" retire directement la proposition de "words_in_waiting". Ainsi, une proposition validée ne reste pas dans la liste en attente.
+
+ Récapitulatif :
+ La fonction new_word_board() affiche les propositions les plus récentes. validate_reject_btn() ajoute un mot accepté à la liste du jeu, ou supprime une proposition refusée.
+
+ VIème partie/Functions pour les pages "connexion.php" et "register.php" :
+ La page "connexion.php" appelle "connexion($dbh)". Lorsque le formulaire est envoyé et que les champs ne sont pas vides, la fonction cherche le compte associé à l'adresse courriel. "password_verify()" compare le mot de passe saisi avec la version protégée qui se trouve dans la base de données. Si les informations correspondent, le pseudo, l'adresse courriel et l'identifiant du compte sont enregistrés dans la session, puis la personne est redirigée vers index.php.
+
+ Récapitulatif :
+ La fonction connexion() vérifie l'adresse courriel et le mot de passe, puis ouvre la session du compte si les informations sont correctes.
+
+ La page "register.php" appelle "register_page($dbh)". Cette fonction récupère le pseudo, l'adresse courriel et le mot de passe, puis vérifie que les champs ne sont pas vides. "filter_var()" contrôle la forme de l'adresse courriel et "preg_match()" vérifie les règles demandées pour le mot de passe. Les conditions "||" signifient « ou » : si l'une des règles du mot de passe n'est pas respectée, un message d'erreur est ajouté à la liste "$errors".
+
+ Si les champs respectent les règles, deux requêtes vérifient que le pseudo et l'adresse courriel ne sont pas déjà utilisés. Le mot de passe est ensuite transformé avec "password_hash()" avant son enregistrement dans la table "users". "lastInsertId()" récupère l'identifiant du compte qui vient d'être créé. La fonction renseigne les données de session et redirige vers index.php.  La page contient bien un affichage prévu pour les messages présents dans "$errors". Cependant, la fonction crée sa propre variable "$errors" et ne la renvoie pas à register.php : en PHP, une variable créée dans une fonction reste locale à cette fonction. Dans l'état actuel, la page ne récupère donc pas ces messages pour les afficher.
+
+ Récapitulatif :
+ La fonction register_page() valide les informations, vérifie que le pseudo et l'adresse courriel sont disponibles, protège le mot de passe et crée le compte.
+
+ Enfin, la page "the_legend_of_star_wars.php" appelle également "theme()" afin de gérer les choix de thème et le bouton de retour. La page "rule_pendu.php" charge le fichier functions.php, mais n'appelle actuellement aucune fonction de ce fichier. Le fichier "Deconnexion.php" vide directement la session et redirige vers index.php, sans utiliser functions.php.
