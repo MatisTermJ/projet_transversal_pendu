@@ -197,15 +197,18 @@ flex-direction: column;
   max-width: fit-content;
 }
 .table_for_new_word{
-    display: flex;
+    display: table;
     align-items: top;
     justify-content: center;
     background: radial-gradient(circle, rgb(137, 8, 137), rgb(93, 5, 93));
     border-radius: 15%;
     padding: 10px;
-    width: fit-content;
+    width: min(100%, 52rem);
+    max-width: calc(100% - 1.5rem);
     height: fit-content;
     margin: 0;
+    table-layout: auto;
+    box-sizing: border-box;
 }
 main.new_word{
     display: flex;
@@ -253,13 +256,16 @@ main.new_word{
 .btn_for_admin{
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
     justify-content: center;
     align-items: center;
     border: 3px solid rgb(223, 196, 26);
     border-radius: 5px;
-    gap: 800px;
-    margin: 0px 100px 0px 100px;
+    gap: clamp(1rem, 8vw, 800px);
+    width: min(calc(100% - 2rem), 70rem);
+    margin: 0 auto;
     padding: 5px 50px 5px 50px;
+    box-sizing: border-box;
 }
 .all_admin_things_for_this_page{
     display: flex;
@@ -274,20 +280,24 @@ main.new_word{
     background: #c6a294;
     border-radius: 20px;
     display: flex;
-    margin:  10px 100px 5px 100px;
+    width: min(calc(100% - 2rem), 70rem);
+    margin: 10px auto 5px;
     padding: 10px 0px 20px 0px;
     align-items: center;
     justify-content: center;
+    box-sizing: border-box;
 }
 .name__page_link{
     display: flex;
     flex-direction: row;
+    flex-wrap: wrap;
 
 }
 .description_new_game{
     
-    width: 600px;
+    width: min(600px, 100%);
     height: 200px;
+    box-sizing: border-box;
 }
 .btn_for_new_game{
     display: flex;
@@ -296,12 +306,14 @@ main.new_word{
 }
 .image_games{
     width: 200px;
+    max-width: 100%;
     height: 150px;
     border-radius: 50px;
     margin: 0px 10px 0px 0px;
+    object-fit: contain;
 }
 .name__page_link input[type="text"]{
-    width: 300px;
+    width: min(300px, 100%);
     margin: 0px 20px 0px 20px;
 }
 .close_btn{
@@ -574,7 +586,7 @@ main.new_word{
 }
 
 .score-page__table-wrap{
-    overflow: hidden;
+    overflow-x: auto;
     border: 0.063rem solid rgba(255, 255, 255, 0.45);
     border-radius: 1rem;
     box-shadow: 0 0.5rem 1.25rem rgba(0, 0, 0, 0.2);
@@ -614,6 +626,44 @@ main.new_word{
 
 /*media queries*/
 @media (min-width: 1025px){
+    .admin_things,
+    .all_admin_things_for_this_page{
+        width: 100%;
+        margin-inline: auto;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .btn_for_admin,
+    .admin_btn{
+        margin-inline: auto;
+    }
+
+    .btn_for_admin{
+        justify-content: center;
+        text-align: center;
+    }
+
+    .admin_btn{
+        justify-content: center;
+    }
+
+    .admin_btn form{
+        width: min(100%, 50rem);
+        margin-inline: auto;
+    }
+
+    .name__page_link,
+    .btn_for_new_game{
+        justify-content: center;
+        align-items: center;
+    }
+
+    .description_new_game{
+        display: block;
+        margin-inline: auto;
+    }
+
     .theme_bouton{
         width: min(100%, 56rem);
         margin-inline: auto;
@@ -813,6 +863,62 @@ main.new_word{
     .score-page__table td{
         padding: 0.5rem;
         overflow-wrap: anywhere;
+    }
+
+    .admin_things,
+    .all_admin_things_for_this_page,
+    .btn_for_admin,
+    .admin_btn,
+    .admin_btn form,
+    .name__page_link,
+    .description_new_game,
+    .table_for_new_word,
+    .add_word,
+    .add_word form{
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .btn_for_admin{
+        gap: 1rem;
+        margin-inline: 0;
+        padding: 0.5rem 1rem;
+    }
+
+    .admin_btn{
+        margin-inline: 0;
+    }
+
+    .name__page_link{
+        justify-content: center;
+    }
+
+    .name__page_link input[type="text"]{
+        width: calc(100% - 1.5rem);
+        margin: 0.25rem 0.75rem;
+    }
+
+    .description_new_game{
+        height: min(12.5rem, 35vh);
+    }
+
+    .table_for_new_word{
+        max-width: 100%;
+        table-layout: fixed;
+    }
+
+    .table_for_new_word th,
+    .table_for_new_word td{
+        font-size: clamp(0.75rem, 2vw, 1rem);
+        overflow-wrap: anywhere;
+    }
+
+    .add_word select,
+    .add_word input,
+    .add_word form{
+        width: 100%;
+        max-width: 100%;
     }
 }
 
@@ -1021,5 +1127,102 @@ main.new_word{
     td{
         padding: 0.5rem;
         overflow-wrap: anywhere;
+    }
+
+    .score-page__main{
+        width: calc(100% - 1rem);
+        padding: 0.5rem;
+    }
+
+    .score-page__table{
+        table-layout: fixed;
+        min-width: 0;
+    }
+
+    .score-page__table th,
+    .score-page__table td{
+        padding: 0.375rem;
+        overflow-wrap: anywhere;
+    }
+
+    .container{
+        width: calc(100% - 1rem);
+        max-width: 50rem;
+        margin: 1rem auto;
+        padding: 1rem;
+    }
+
+    .admin_things,
+    .all_admin_things_for_this_page,
+    .btn_for_admin,
+    .admin_btn,
+    .admin_btn form,
+    .name__page_link,
+    .description_new_game,
+    .table_for_new_word,
+    .add_word,
+    .add_word form{
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+    }
+
+    .btn_for_admin{
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-inline: 0;
+        padding: 0.5rem;
+    }
+
+    .admin_btn{
+        margin: 0.5rem 0;
+        padding: 0.5rem;
+    }
+
+    .name__page_link{
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .name__page_link input[type="text"]{
+        width: 100%;
+        margin: 0.25rem 0;
+    }
+
+    .description_new_game{
+        width: 100%;
+        height: 8rem;
+    }
+
+    .table_for_new_word{
+        max-width: calc(100% - 1rem);
+        margin-inline: auto;
+        table-layout: fixed;
+        border-radius: 1rem;
+        padding: 0.25rem;
+    }
+
+    .table_for_new_word th,
+    .table_for_new_word td{
+        font-size: clamp(0.7rem, 3vw, 0.875rem);
+        padding: 0.25rem;
+        overflow-wrap: anywhere;
+    }
+
+    .table_for_new_word form{
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .add_word{
+        padding: 0.25rem;
+    }
+
+    .add_word select,
+    .add_word input,
+    .add_word form{
+        width: 100%;
+        max-width: 100%;
     }
 }
