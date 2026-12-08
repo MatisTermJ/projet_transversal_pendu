@@ -1,4 +1,81 @@
 <?php
+/*---------------Functions Page index.php------------------*/
+function connect_btn(){
+    if(isset($_POST['connect'])){
+    header('Location: Connexion.php');
+}
+}
+
+function register_btn(){
+    if(isset($_POST['register'])){
+    header('Location: Register.php');
+}
+}
+
+function deconnect_btn(){
+    if(isset($_POST['deco'])){
+    unset($_SESSION['pseudo']);
+}
+}
+
+function game_list(PDO $dbh){
+                    $query = $dbh->prepare("SELECT name, description, page_link, id_games, image_link FROM list_of_game");
+                    $query->execute();
+                    return $query->fetchAll(PDO::FETCH_ASSOC);
+}
+
+function hello_user($dbh){
+    if (!isset($_SESSION['pseudo'])) {
+    return false;
+}
+    $query = $dbh->prepare("SELECT admin FROM users WHERE pseudo = ?");
+    $query->execute([$_SESSION['pseudo']]);
+    return $query->fetch();
+}
+
+function game($games) {
+    if (isset($_POST['pendu']) && isset($_SESSION['id_games'])) {
+        foreach ($games as $game) {
+            if ($game['id_games'] == $_SESSION['id_games']) {
+                header('Location: ' . $game['page_link']);
+                exit;
+            }
+        }
+    }
+}
+
+function choix_de_jeu($games) {
+    if (!empty($games)) {
+        if (!isset($_SESSION['id_games'])) {
+            $_SESSION['id_games'] = (int) $games[0]['id_games'];
+        }
+        if (isset($_POST['bouton'])) {
+            $_SESSION['id_games'] = ($_SESSION['id_games'] % count($games)) + 1;
+        }
+    }
+}
+/*--------------fin page index.php------------- */
+
+
+
+
+
+
+
+function new_game_btn_show(){
+if(isset($_POST['new_game'])){
+    $_SESSION['show_form_new_game'] = true;
+}elseif(isset($_POST['new_game_confirm'])){
+    $_SESSION['show_form_new_game'] = false;
+}else{
+    $_SESSION['show_form_new_game'] = false;
+}
+return $_SESSION['show_form_new_game'] ?? false;
+}
+
+
+
+
 
   function theme(){
             if (isset($_POST['Zelda'])){
@@ -14,52 +91,14 @@
                 header('Location: index.php');
             }
           }
-    function connect(){
-        if(isset($_POST['connect'])){
-        header('Location: connexion.php');
-    }
-    }
-    function choix_de_jeu($games) {
-    if (!empty($games)) {
-        if (!isset($_SESSION['id_games'])) {
-            $_SESSION['id_games'] = (int) $games[0]['id_games'];
-        }
-        if (isset($_POST['bouton'])) {
-            $_SESSION['id_games'] = ($_SESSION['id_games'] % count($games)) + 1;
-        }
-    }
-}
-
-function game($games) {
-    if (isset($_POST['pendu']) && isset($_SESSION['id_games'])) {
-        foreach ($games as $game) {
-            if ($game['id_games'] == $_SESSION['id_games']) {
-                header('Location: ' . $game['page_link']);
-                exit;
-            }
-        }
-    }
-}
+    
     
 
-    function register(){
-        if(isset($_POST['register'])){
-        header('Location: register.php');
-    }
-    }
-    function deconnect(){
-       if(isset($_POST['deco'])){
-        unset($_SESSION['pseudo']);
-    }
-    }
-    function hello_user($dbh){
-        if (!isset($_SESSION['pseudo'])) {
-        return false;
-    }
-        $query = $dbh->prepare("SELECT admin FROM users WHERE pseudo = ?");
-        $query->execute([$_SESSION['pseudo']]);
-        return $query->fetch();
-    }
+
+    
+
+    
+   
     function difficulty_img(){
         if(isset($_SESSION['theme'])){
             ?>
@@ -91,11 +130,7 @@ function game($games) {
             echo "L'image donnée en argument n'existe ni en .png ni en .jpg";
         }
     }
-    function game_list(PDO $dbh){
-                        $query = $dbh->prepare("SELECT name, description, page_link, id_games, image_link FROM list_of_game");
-                        $query->execute();
-                        return $query->fetchAll(PDO::FETCH_ASSOC);
-    }
+    
     function word_recup(PDO $dbh){
             try{
             $query = $dbh->query("SELECT id, word, difficulty, theme, word_point FROM words");
@@ -389,16 +424,7 @@ function affichage($word_decomposition, $dbh){
     </div>
     <?php
 }
-function new_game_btn_show(){
-    if(isset($_POST['new_game'])){
-        $_SESSION['show_form_new_game'] = true;
-    }elseif(isset($_POST['new_game_confirm'])){
-        $_SESSION['show_form_new_game'] = false;
-    }else{
-        $_SESSION['show_form_new_game'] = false;
-    }
-    return $_SESSION['show_form_new_game'] ?? false;
-    }
+
 
 function liste_of_game(PDO $dbh){
     if(!empty($_POST['name_game']) AND !empty($_POST['description']) AND !empty($_POST['page_link']) AND !empty($_POST['image_link'])){
