@@ -57,8 +57,7 @@
                         <div class="scoreTable">
                             <form method="POST">
                                 <button><a href="TableScore.php" class="connect_btn">Hangman scoreboard</a></button>
-                                <button class="connect_btn">Star Wars scoreboard</button>
-                                <button class="connect_btn">Diddy scoreboard</button>
+                        
                             </form>
                         </div>
                         <?php
