@@ -20,6 +20,18 @@ Les données sont envoyées dans la base de données afin d'être réutilisées 
 
 
 
+Présentation rapide des pages :
+
+Dans le dossier "Pendu" :
+- "index.php" est l'accueil : nous y trouvons le catalogue des jeux, les accès aux comptes et le tableau des scores.
+- "connexion.php" permet de se connecter, "register.php" de créer un compte et "Deconnexion.php" de quitter sa session.
+- "choix_theme_pendu.php" permet de choisir le thème du pendu, et "rule_pendu.php" présente les règles du jeu.
+- "pendu.php" permet de choisir une difficulté et de jouer.
+- "TableScore.php" affiche les scores selon le thème et la difficulté choisis.
+- "new_word_visual_table_for_admin.php" permet à l'administrateur de vérifier les propositions de nouveaux mots.
+- "the_legend_of_star_wars.php" est une page de jeu Star Wars encore en développement.
+
+Dans le dossier "Game en développement", "jeu du plus ou moins + niveau/jeu + niveaux.php" propose de deviner un nombre selon le niveau choisi.
 
 
 ----------Explication du fichier Fonctions----------------
