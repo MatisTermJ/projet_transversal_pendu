@@ -91,7 +91,6 @@ return $_SESSION['show_form_new_game'] ?? false;
                 header('Location: index.php');
             }
           }
-<<<<<<< HEAD:Antonin/functions.php
     
     
 
@@ -100,54 +99,6 @@ return $_SESSION['show_form_new_game'] ?? false;
 
     
    
-=======
-    function connect(){
-        if(isset($_POST['connect'])){
-        header('Location: connexion.php');
-    }
-    }
-    function choix_de_jeu($games) {
-    if (!empty($games)) {
-        if (!isset($_SESSION['id_games'])) {
-            $_SESSION['id_games'] = (int) $games[0]['id_games'];
-        }
-        if (isset($_POST['bouton'])) {
-            $_SESSION['id_games'] = ($_SESSION['id_games'] % count($games)) + 1;
-        }
-    }
-}
-
-function game($games) {
-    if (isset($_POST['pendu']) && isset($_SESSION['id_games'])) {
-        foreach ($games as $game) {
-            if ($game['id_games'] == $_SESSION['id_games']) {
-                header('Location: ' . $game['page_link']);
-                exit;
-            }
-        }
-    }
-}
-    
-
-    function register(){
-        if(isset($_POST['register'])){
-        header('Location: register.php');
-    }
-    }
-    function deconnect(){
-       if(isset($_POST['deco'])){
-        unset($_SESSION['pseudo']);
-    }
-    }
-    function hello_user($dbh){
-        if (!isset($_SESSION['pseudo'])) {
-        return false;
-    }
-        $query = $dbh->prepare("SELECT admin FROM users WHERE pseudo = ?");
-        $query->execute([$_SESSION['pseudo']]);
-        return $query->fetch();
-    }
->>>>>>> 7bdc5d6634fef72d4086c7f355bd9f35d986f865:Pendu/functions.php
     function difficulty_img(){
         if(isset($_SESSION['theme'])){
             ?>

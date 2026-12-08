@@ -2,7 +2,7 @@
 require 'config.php';
 require 'functions.php';
 $errors = array();
-register_page(PDO $dbh);
+register_page($dbh);
 
 ?>
 <!DOCTYPE html>
