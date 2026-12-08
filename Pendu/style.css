@@ -83,19 +83,19 @@ h4{
     transition: all 0.5s;
     margin: 3.125rem;
     padding: 3.125rem;
-    cursor: url("curseur_kirby_32.png"), pointer;
+    cursor: url("images/curseur_kirby_32.png"), pointer;
 }
 
 .connect_btn.theme-endfield{
-    cursor: url("souris_2_AKE_32.png") 0 0, pointer;
+    cursor: url("images/souris_2_AKE_32.png") 0 0, pointer;
 }
 
 .connect_btn.theme-minecraft{
-    cursor: url("souris_minecraft_32.png") 0 0, pointer;
+    cursor: url("images/souris_minecraft_32.png") 0 0, pointer;
 }
 
 .connect_btn.theme-zelda{
-    cursor: url("souris_zelda_32.png") 0 0, pointer;
+    cursor: url("images/souris_zelda_32.png") 0 0, pointer;
 }
 
 .game_btn:hover{
